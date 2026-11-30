@@ -70,7 +70,7 @@ h1{font:600 clamp(52px,9.4vw,118px)/.94 var(--serif);letter-spacing:-.035em;marg
 h1 span{display:block}
 .role{margin-top:22px;font:400 clamp(20px,2.2vw,26px)/1.35 var(--serif);color:#dfe8f2}
 .where{margin-top:14px;color:#a9bdd6;font-size:18px}
-.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor}
 .v{color:var(--ha);font-weight:600}
 .list .d.v{font-weight:600}
 .hero .hl{color:#cbbfff;font-weight:500}
@@ -96,6 +96,7 @@ h1 span{display:block}
 section.on .rail::before{background:var(--ha-dot)}
 .contact.on .rail::before{background:#b9a6ff}
 h2{font:600 clamp(34px,4.4vw,52px)/1.05 var(--serif);letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
+.part{font:600 clamp(28px,3.2vw,38px)/1.1 var(--serif);letter-spacing:-.02em;border-bottom:0;padding-bottom:14px}
 h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .intro{margin-top:20px;max-width:62ch;color:var(--muted)}
 .intro strong{color:var(--ink);font-weight:500}
@@ -113,8 +114,10 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;bord
 .projects a{font-size:14px}
 
 .summary{margin-top:20px;font:400 clamp(20px,2vw,24px)/1.4 var(--serif);max-width:44ch}
-.summary strong{font-weight:600;color:var(--ha)}
-.log{margin-top:36px;border-top:2px solid var(--ink)}
+.summary strong{font-weight:600}
+.loghead{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,2.2fr);gap:8px 24px;margin-top:36px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:14px;color:var(--muted)}
+.lh2{display:flex;justify-content:space-between;gap:24px}
+.log{margin:0}
 .log>li{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,2.2fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
 .log h4{font-size:17px;font-weight:600;line-height:1.4}
 .log .site{display:block;font-size:14px;color:var(--muted)}
@@ -129,7 +132,7 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;bord
 .it .what strong{font-weight:600;margin-right:6px}
 .it .what span{display:block;font-size:14px;color:var(--muted)}
 .count{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.count.live{color:var(--ha);font-weight:500}
+.count.live{color:var(--ink);font-weight:500}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
 th,td{padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -195,6 +198,8 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   .rail{position:static;display:flex;align-items:center;gap:10px;padding:0}
   .rail::before{margin:0;width:16px;height:16px}
   .log>li{grid-template-columns:1fr}
+  .loghead{grid-template-columns:1fr}
+  .loghead>span:first-child{display:none}
   .it{grid-template-columns:minmax(0,1fr) auto}
   .projects li,.list li{grid-template-columns:1fr;gap:4px}
   .skills div{grid-template-columns:1fr;gap:2px}
@@ -266,7 +271,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   <div class="wrap hero-text" style="order:1">
     <h1 id="name"><span>Antonella</span> <span>Schenone Zanuzzi</span></h1>
     <p class="role">Astrophysicist working on compact objects and interacting binaries.</p>
-    <p class="where"><strong class="hl">Student Support Astronomer</strong> at the Nordic Optical Telescope (NOT), Roque de los Muchachos Observatory, La Palma.</p>
+    <p class="where"><strong class="hl">Student Support Astronomer</strong> at the Nordic Optical Telescope (NOT), at the Roque de los Muchachos Observatory in La Palma.</p>
   </div>
 </section>
 
@@ -297,8 +302,8 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
       <div class="block">
         <h3>Other projects</h3>
         <ul class="projects">
-          <li><span class="small">2025<br>CEFCA, Teruel</span><div><h4>A colour-based variable-star classifier with Gaia DR3 and J-PLUS</h4><p>Balanced random forests, k-nearest neighbours and multilayer perceptrons, with PCA-based diagnostics of class separation. Summer research studentship supervised by Alessandro Ederoclite.</p></div></li>
-          <li><span class="small">2024<br>Padova</span><div><h4>Fundamental parameters of the massive binary HD 114886A</h4><p>Radial velocities and orbital parameters from 45 high-resolution spectra taken in Chile and Argentina, with Python and IRAF. Bachelor’s thesis supervised by A. P. Milone, C. E. Putkuri and R. C. Gamen.</p><a href="https://hdl.handle.net/20.500.12608/68232" target="_blank" rel="noopener noreferrer">Read the thesis ↗</a></div></li>
+          <li><span class="small">2025<br>CEFCA, Teruel, Spain</span><div><h4>A colour-based variable-star classifier with Gaia DR3 and J-PLUS</h4><p>Balanced random forests, k-nearest neighbours and multilayer perceptrons, with PCA-based diagnostics of class separation. Summer research studentship supervised by Alessandro Ederoclite.</p></div></li>
+          <li><span class="small">2024<br>Padova, Italy</span><div><h4>Fundamental parameters of the massive binary HD 114886A</h4><p>Radial velocities and orbital parameters from 45 high-resolution spectra taken in Chile and Argentina, with Python and IRAF. Bachelor’s thesis supervised by A. P. Milone, C. E. Putkuri and R. C. Gamen.</p><p style="margin-top:8px"><a class="lk" href="https://hdl.handle.net/20.500.12608/68232" target="_blank" rel="noopener noreferrer">Read the thesis <span aria-hidden="true">↗</span></a></p></div></li>
         </ul>
       </div>
     </div>
@@ -311,10 +316,11 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     <div>
       <h2 id="observing-title">Nights at the telescope.</h2>
       <p class="summary" id="obs-summary">Observing nights across Canary Islands and Argentine observatories.</p>
+      <div class="loghead" aria-hidden="true"><span>Telescope</span><span class="lh2"><span>Programme</span><span>Nights</span></span></div>
       <ul class="log" id="log"></ul>
 
       <div class="block">
-        <h3>Observing proposals</h3>
+        <h3 class="part">Observing proposals</h3>
         <div class="scroll">
         <table class="stack">
           <thead><tr><th>Semester</th><th>Programme</th><th>Role</th><th>Time requested</th></tr></thead>
@@ -350,9 +356,10 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     <p class="rail" aria-hidden="true">Publications</p>
     <div>
       <h2 id="pub-title">Publications</h2>
-      <p class="intro">Scientific outputs indexed in SciX.</p>
+      <p class="intro">Scientific outputs indexed in <a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX</a>.</p>
       <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
-        <li><span class="d">2025</span><div><h4>NASA General Coordinates Network (GCN) Circular</h4><p>Co-author. Follow-up observations and scientific reporting of an astronomical transient.</p><div class="links"><a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX record ↗</a></div></div></li>
+        <li><span class="d">2026</span><div><h4>NASA GCN Circulars with the Nordic Optical Telescope</h4><p>Co-author of circulars reporting NOT follow-up of gamma-ray bursts and Einstein Probe transients: optical afterglow detections and upper limits.</p><div class="links"><a href="https://gcn.nasa.gov/circulars?query=Schenone" target="_blank" rel="noopener noreferrer">Circulars on NASA GCN ↗</a></div></div></li>
+        <li><span class="d">2025</span><div><h4>NASA GCN Circulars with the ULL-ASTRO-MASTER team</h4><p>Co-author of circulars reporting optical afterglow detections of gamma-ray bursts and Einstein Probe transients with LCO telescopes and the IAC80, and one report of ZTF and ATLAS detections.</p><div class="links"><a href="https://gcn.nasa.gov/circulars?query=Schenone" target="_blank" rel="noopener noreferrer">Circulars on NASA GCN ↗</a></div></div></li>
       </ul>
     </div>
   </div>
@@ -364,10 +371,10 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     <div>
       <h2 id="out-title">Talking about stars.</h2>
       <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
-        <li><span class="d">May 2026</span><div><h4>Design coordinator, Pint of Science Tenerife</h4><p>San Cristóbal de La Laguna</p><div class="links"><a href="https://pintofscience.es/dondeequipos/equipo/Equipo%20STA.%20C.%20DE%20TENERIFE%20-%20Sta.%20C.%20de%20Tenerife" target="_blank" rel="noopener noreferrer">Pint of Science team ↗</a></div></div></li>
-        <li><span class="d">Feb 2026</span><div><h4>Invited speaker, International Day of Women and Girls in Science</h4><p>CEIP Juan Cruz Ruiz, Tenerife</p><div class="links"><a href="https://www3.gobiernodecanarias.org/medusa/edublog/ceipjuancruzruiz/?p=11488" target="_blank" rel="noopener noreferrer">School activity ↗</a></div></div></li>
-        <li><span class="d">Nov 2025</span><div><h4>“Somos gofio de estrellas”, on the formation of the chemical elements</h4><p>Public talk, Tagoror de Palique II, La Laguna</p></div></li>
-        <li><span class="d">Aug 2025</span><div><h4>Media appearances on RTVE Aragón and Diario de Teruel</h4><p>About the CEFCA summer studentship, Teruel</p><div class="links"><a href="https://www.rtve.es/play/videos/noticias-aragon/noticias-aragon-25-08-25/16706377/" target="_blank" rel="noopener noreferrer">RTVE Aragón ↗</a><a href="https://www.diariodeteruel.es/teruel/el-cefca-abre-las-puertas-y-orienta-hacia-la-carrera-cientifica-a-jovenes-investigadores-con-talento" target="_blank" rel="noopener noreferrer">Diario de Teruel ↗</a></div></div></li>
+        <li><span class="d">May 2026</span><div><h4>Design coordinator, Pint of Science Tenerife</h4><p>Tenerife, Spain</p><div class="links"><a href="https://pintofscience.es/dondeequipos/equipo/Equipo%20STA.%20C.%20DE%20TENERIFE%20-%20Sta.%20C.%20de%20Tenerife" target="_blank" rel="noopener noreferrer">Pint of Science team ↗</a></div></div></li>
+        <li><span class="d">Feb 2026</span><div><h4>Invited speaker, International Day of Women and Girls in Science</h4><p>CEIP Juan Cruz Ruiz, Tenerife, Spain</p><div class="links"><a href="https://www3.gobiernodecanarias.org/medusa/edublog/ceipjuancruzruiz/?p=11488" target="_blank" rel="noopener noreferrer">School activity ↗</a></div></div></li>
+        <li><span class="d">Nov 2025</span><div><h4>“Somos gofio de estrellas”, on the formation of the chemical elements</h4><p>Public talk, Tagoror de Palique II, Tenerife, Spain</p></div></li>
+        <li><span class="d">Aug 2025</span><div><h4>Media appearances on RTVE Aragón and Diario de Teruel</h4><p>About the CEFCA summer studentship, Teruel, Spain</p><div class="links"><a href="https://www.rtve.es/play/videos/noticias-aragon/noticias-aragon-25-08-25/16706377/" target="_blank" rel="noopener noreferrer">RTVE Aragón ↗</a><a href="https://www.diariodeteruel.es/teruel/el-cefca-abre-las-puertas-y-orienta-hacia-la-carrera-cientifica-a-jovenes-investigadores-con-talento" target="_blank" rel="noopener noreferrer">Diario de Teruel ↗</a></div></div></li>
         <li><span class="d">Jul 2025</span><div><h4>“VFTS 102”, a video on a rapidly rotating massive star</h4><p>IAC blog series “Las huellas dactilares de las estrellas”</p><div class="links"><a href="https://www.iac.es/es/blog/vialactea/2025/07/las-huellas-dactilares-de-las-estrellas" target="_blank" rel="noopener noreferrer">IAC blog ↗</a></div></div></li>
       </ul>
     </div>
@@ -378,7 +385,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   <div class="lay">
     <p class="rail" aria-hidden="true">About</p>
     <div>
-      <h2 id="about-title">From Santiago to La Palma.</h2>
+      <h2 id="about-title">About me</h2>
       <div class="about-text">
         <p>I am Chilean and Italian, but I feel more Argentinian. I was born in Chile, grew up in Argentina, and at 19 moved to Europe on my own. I spent a few years working, mostly in hospitality, before studying Astronomy at the Università degli Studi di Padova, with a semester at the Universidad Nacional de La Plata. I then completed an MSc in Observational and Instrumental Astrophysics at the Universidad de La Laguna.</p>
         <p>Since July 2026 I have been a Student Support Astronomer at the Nordic Optical Telescope through the Johannes Andersen Programme: a year combining an independent research project with service observing and telescope operations.</p>
@@ -398,19 +405,19 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
           <li><span class="d v">2026–now</span><div><h4>Student Support Astronomer, Johannes Andersen Programme</h4><p>Nordic Optical Telescope, La Palma, Spain</p></div></li>
           <li><span class="d">2025</span><div><h4>Summer Research Studentship in Astrophysics</h4><p>Centro de Estudios de Física del Cosmos de Aragón (CEFCA), Teruel, Spain</p></div></li>
           <li><span class="d">2024–2026</span><div><h4>MSc in Observational and Instrumental Astrophysics</h4><p>Universidad de La Laguna, Tenerife, Spain</p></div></li>
-          <li><span class="d">2023</span><div><h4>Ulisse mobility scholarship</h4><p>Facultad de Ciencias Astronómicas y Geofísicas, Universidad Nacional de La Plata, Argentina</p></div></li>
-          <li><span class="d">2019–2024</span><div><h4>BSc in Astronomy</h4><p>Università degli Studi di Padova, Italy</p></div></li>
+          <li><span class="d">2023</span><div><h4>Ulisse mobility scholarship</h4><p>Facultad de Ciencias Astronómicas y Geofísicas, Universidad Nacional de La Plata, La Plata, Argentina</p></div></li>
+          <li><span class="d">2019–2024</span><div><h4>BSc in Astronomy</h4><p>Università degli Studi di Padova, Padova, Italy</p></div></li>
         </ul>
       </div>
 
       <div class="block">
           <h3>Meetings and training</h3>
           <ul class="list">
-            <li><span class="d">Nov 2026</span><div><h4>XXXVII Canary Islands Winter School of Astrophysics</h4><p>Participant and local organising committee member, IAC</p><div class="links"><a href="https://meetings.iac.es/winterschool/2026/" target="_blank" rel="noopener noreferrer">Winter School ↗</a></div></div></li>
-            <li><span class="d">Sep 2026</span><div><h4>Astronomy Competence Centre scientific training event</h4><p>Observatoire Astronomique de Strasbourg, France</p><div class="links"><a href="https://indico.in2p3.fr/event/38575/overview" target="_blank" rel="noopener noreferrer">Event ↗</a></div></div></li>
-            <li><span class="d">Jan 2026</span><div><h4>4th Iberian White Dwarfs Working Group Meeting</h4><p>IAC / ULL, Tenerife</p><div class="links"><a href="https://sites.google.com/view/iwd-wg/home/meetings/meeting202601" target="_blank" rel="noopener noreferrer">Meeting ↗</a></div></div></li>
+            <li><span class="d">Nov 2026</span><div><h4>XXXVII Canary Islands Winter School of Astrophysics</h4><p>Participant and local organising committee member, IAC, Tenerife, Spain</p><div class="links"><a href="https://meetings.iac.es/winterschool/2026/" target="_blank" rel="noopener noreferrer">Winter School ↗</a></div></div></li>
+            <li><span class="d">Sep 2026</span><div><h4>Astronomy Competence Centre scientific training event</h4><p>Observatoire Astronomique de Strasbourg, Strasbourg, France</p><div class="links"><a href="https://indico.in2p3.fr/event/38575/overview" target="_blank" rel="noopener noreferrer">Event ↗</a></div></div></li>
+            <li><span class="d">Jan 2026</span><div><h4>4th Iberian White Dwarfs Working Group Meeting</h4><p>IAC and ULL, Tenerife, Spain</p><div class="links"><a href="https://sites.google.com/view/iwd-wg/home/meetings/meeting202601" target="_blank" rel="noopener noreferrer">Meeting ↗</a></div></div></li>
             <li><span class="d">Nov 2023</span><div><h4>XVII Latin American Regional IAU Meeting</h4><p>Montevideo, Uruguay</p><div class="links"><a href="https://rrla-larim-2023.uy/" target="_blank" rel="noopener noreferrer">Meeting ↗</a></div></div></li>
-            <li><span class="d">2024–2026</span><div><h4>Student representative, MSc in Astrophysics</h4><p>Departamento de Astrofísica, Universidad de La Laguna</p></div></li>
+            <li><span class="d">2024–2026</span><div><h4>Student representative, MSc in Astrophysics</h4><p>Departamento de Astrofísica, ULL, Tenerife, Spain</p></div></li>
           </ul>
       </div>
 
@@ -435,14 +442,14 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
 
 </div>
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<section class="contact" id="contact" aria-label="Contact">
   <div class="wrap lay">
     <p class="rail" aria-hidden="true">Contact</p>
     <div class="cbody">
       <div class="head">
         <a class="email" href="mailto:asz@not.iac.es">asz@not.iac.es</a>
       </div>
-      <p class="loc">Nordic Optical Telescope<br>Roque de los Muchachos Observatory<br>La Palma, Canary Islands, Spain</p>
+      <p class="loc">Nordic Optical Telescope<br>Roque de los Muchachos Observatory<br>La Palma, Spain</p>
       <ul class="plinks">
         <li><a href="https://orcid.org/0009-0007-1456-7701" target="_blank" rel="noopener noreferrer"><span>ORCID<small>0009-0007-1456-7701</small></span><span aria-hidden="true">↗</span></a></li>
         <li><a href="https://www.linkedin.com/in/antonella-schenone-zanuzzi" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>antonella-schenone-zanuzzi</small></span><span aria-hidden="true">↗</span></a></li>
@@ -458,19 +465,19 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
 {
   // Observación: grupos y campañas (el resumen se calcula solo)
   const OBS = [
-    {name:'NOT', site:'ORM, La Palma', items:[
+    {name:'NOT', site:'ORM, La Palma, Spain', items:[
       {what:'Service observing and telescope operations', note:'ALFOSC, FIES and NOTCam · since July 2026', nights:23, kind:'live', label:'23 nights, ongoing', obs:'ORM'}
     ]},
-    {name:'Mercator', site:'ORM, La Palma', items:[
+    {name:'Mercator', site:'ORM, La Palma, Spain', items:[
       {what:'HERMES spectroscopy run', note:'CATESP 2026B-33, PI M. Abdul-Masih · Nov 2026', nights:3, kind:'night', obs:'ORM'}
     ]},
-    {name:'MSc training', site:'ULL, 2024–2026', items:[
-      {tel:'NOT', what:'Hands-on telescope operation', note:'ORM', nights:1, kind:'night', obs:'ORM'},
-      {tel:'GTC', what:'Observations and operator shadowing', note:'ORM', nights:1, kind:'night', obs:'ORM'},
-      {tel:'WHT', what:'Observations and operator shadowing', note:'ORM', nights:1, kind:'night', obs:'ORM'},
-      {tel:'IAC80', what:'Hands-on telescope operation', note:'OT', nights:3, kind:'night', obs:'OT'},
-      {tel:'GREGOR', what:'Solar observing and operator shadowing', note:'OT', nights:1, kind:'sun', label:'Solar', obs:'OT'},
-      {tel:'LCO', what:'Preparing and running scheduled observations', note:'Remote', nights:1, kind:'remote', label:'Remote', obs:'LCO'}
+    {name:'MSc training, 2024–2026', site:'ULL, Tenerife, Spain', items:[
+      {tel:'NOT', what:'Hands-on telescope operation', note:'ORM, La Palma, Spain', nights:1, kind:'night', obs:'ORM'},
+      {tel:'GTC', what:'Observations and operator shadowing', note:'ORM, La Palma, Spain', nights:1, kind:'night', obs:'ORM'},
+      {tel:'WHT', what:'Observations and operator shadowing', note:'ORM, La Palma, Spain', nights:1, kind:'night', obs:'ORM'},
+      {tel:'IAC80', what:'Hands-on telescope operation', note:'OT, Tenerife, Spain', nights:3, kind:'night', obs:'OT'},
+      {tel:'GREGOR', what:'Solar observing and operator shadowing', note:'OT, Tenerife, Spain', nights:1, kind:'sun', label:'Solar', obs:'OT'},
+      {tel:'LCO', what:'Preparing and running scheduled observations', note:'Remote, global network', nights:1, kind:'remote', label:'Remote', obs:'LCO'}
     ]},
     {name:'CASLEO', site:'San Juan, Argentina', items:[
       {tel:'Jorge Sahade', what:'High-resolution spectroscopy of Galactic O and WN stars', note:'OWN Survey, JS-2023A-01, PI R. C. Gamen · Jun 2023', nights:7, kind:'night', obs:'CASLEO'}
@@ -482,7 +489,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     const lab = o.label || `${o.nights} night${o.nights === 1 ? '' : 's'}`;
     return `<div class="it"><div class="what">${o.tel ? `<strong>${esc(o.tel)}</strong>` : ''}${esc(o.what)}<span>${esc(o.note)}</span></div><div class="count${o.kind === 'live' ? ' live' : ''}">${esc(lab)}</div></div>`;
   };
-  log.innerHTML = OBS.map(g => `<li><div><h4${g.items.some(i => i.kind === 'live') ? ' class="v"' : ''}>${esc(g.name)}</h4><span class="site">${esc(g.site)}</span></div><div class="items">${g.items.map(item).join('')}</div></li>`).join('');
+  log.innerHTML = OBS.map(g => `<li><div><h4>${esc(g.name)}</h4><span class="site">${esc(g.site)}</span></div><div class="items">${g.items.map(item).join('')}</div></li>`).join('');
   const all = OBS.flatMap(g => g.items);
   const nights = all.filter(o => o.kind === 'night' || o.kind === 'live').reduce((a, o) => a + o.nights, 0);
   const sites = new Set(all.filter(o => o.kind !== 'remote').map(o => o.obs)).size;
