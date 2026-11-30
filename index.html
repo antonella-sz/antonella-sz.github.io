@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonella Schenone Zanuzzi</title>
+<meta name="description" content="Antonella Schenone Zanuzzi, astrophysicist and Student Support Astronomer at the Nordic Optical Telescope, La Palma. Compact objects, interacting binaries and time-domain astronomy.">
+<meta name="author" content="Antonella Schenone Zanuzzi">
+<meta property="og:title" content="Antonella Schenone Zanuzzi, astrophysicist">
+<meta property="og:description" content="Compact objects, interacting binaries and photometric and spectroscopic techniques. Student Support Astronomer at the NOT, La Palma.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2d57'/%3E%3Cpath d='M10 46a22 22 0 0 1 44 0z' fill='%23dfe8f2'/%3E%3Ccircle cx='44' cy='18' r='5' fill='%23a48cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   personal academic page, calm and precise, with one night-sky scene
+   IDEA    an observing night on La Palma: domes above the sea of clouds, one star glowing in H-alpha
+   PICTURE the Roque de los Muchachos ridge at night (hero) and an H-alpha colour-colour diagram (research)
+   COLOUR  deep night blue leads, sea-of-clouds blue supports, soft violet marks what is current
+   TYPE    Fraunces for names and titles, Inter for text
+   LAYOUT  full-bleed night scene with the name in the quiet sky; white sections below with a sticky side label
+
+   PARA CAMBIAR EL COLOR PRINCIPAL: edita --night y --sea aquí abajo.
+   Verde, por ejemplo: --night:#0b3b2e; --sea:#1f7a5c; */
+:root{
+  color-scheme:light dark;
+  --night:#0c2d57;
+  --sea:light-dark(#1d5a96,#7fb2e5);
+  --ha:light-dark(#6a4bc4,#b9a6ff);
+  --ha-dot:#8b6cf0;
+  --bg:light-dark(#ffffff,#08131f);
+  --ink:light-dark(#0f1b2d,#e8eef6);
+  --muted:light-dark(#566275,#9fb0c4);
+  --line:light-dark(#e2e7ef,#1c2b3d);
+  --tint:light-dark(#f2f6fb,#0e1d2e);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --max:1160px;
+  --rail:150px;
+  --gap:clamp(28px,5vw,64px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--sea)}
+:focus-visible{outline:2px solid var(--ha-dot);outline-offset:3px}
+::selection{background:var(--ha-dot);color:#fff}
+img{max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 2*max(5vw,16px)));margin-inline:auto}
+.skip{position:fixed;top:-80px;left:16px;z-index:50;padding:10px 16px;background:var(--night);color:#fff}
+.skip:focus{top:12px}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.55;color:var(--muted)}
+.nowrap{white-space:nowrap}
+
+/* Barra superior: siempre noche */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#06142a 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dfe8f2;border-bottom:1px solid #ffffff1a}
+.top-in{display:flex;align-items:center;gap:24px;min-height:60px}
+.mark{margin-right:auto;font:600 16px var(--serif);text-decoration:none;white-space:nowrap}
+.mark:hover{color:#fff}
+.nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;font-size:14px;color:#a9bdd6;text-decoration:none;padding-block:10px;position:relative}
+.nav a:hover,.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--ha-dot)}
+
+/* Portada */
+.hero{--scene:clamp(240px,30vw,440px);position:relative;background:linear-gradient(#040b1b,#0a2448) top/100% calc(100% - var(--scene) - clamp(8px,2vw,24px)) no-repeat,linear-gradient(#0a2448,#1f5486) bottom/100% var(--scene) no-repeat,#0a2448;color:#eef3fa;overflow:hidden;display:flex;flex-direction:column}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.scene-box{position:relative;height:var(--scene);margin-top:clamp(8px,2vw,24px)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:relative;padding-block:clamp(48px,8vw,104px) 0;align-self:flex-start}
+h1{font:600 clamp(52px,9.4vw,118px)/.94 var(--serif);letter-spacing:-.035em;margin-left:-.04em}
+h1 span{display:block}
+.role{margin-top:22px;font:400 clamp(20px,2.2vw,26px)/1.35 var(--serif);max-width:30ch;color:#dfe8f2}
+.where{margin-top:12px;max-width:52ch;color:#a9bdd6;font-size:16px}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+.v{color:var(--ha);font-weight:600}
+.list .d.v{font-weight:600}
+.hero .hl{color:#cbbfff;font-weight:500}
+.hero .lk{color:#eef3fa;border-color:#ffffff55}
+.hero .lk:hover{border-color:var(--ha-dot);color:#fff}
+.scene-note{position:absolute;right:max(5vw,16px);bottom:14px;font-size:13px;color:#1d3a5c}
+@media (prefers-reduced-motion:no-preference){
+  .pulse{animation:pulse 3.2s ease-in-out infinite}
+  .js h1 span,.js .role,.js .where,.js .acts{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .js h1 span+span{animation-delay:.06s}
+  .js .role{animation-delay:.18s}.js .where,.js .acts{animation-delay:.28s}
+}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.9;transform:scale(1.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(.4em)}}
+
+/* Secciones */
+.section{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line)}
+.lay{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+.rail{position:sticky;top:88px;align-self:start;padding-top:10px;font-size:14px;color:var(--muted)}
+.rail::before{content:"";display:block;width:22px;height:22px;margin-bottom:10px;background:color-mix(in srgb,var(--sea) 55%,var(--bg));-webkit-mask:var(--sym) center/contain no-repeat;mask:var(--sym) center/contain no-repeat}
+/* Un símbolo por sección: disco de acreción, telescopio, artículo, charla, recorrido, correo */
+.rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3' fill='black' stroke='none'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='3.6' transform='rotate(-15 12 12)'/%3E%3Cpath d='M12 1.5v5M12 17.5v5'/%3E%3C/svg%3E")}
+#observing .rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5.5' width='14' height='5' rx='1.2' transform='rotate(-25 10.5 8)' fill='black'/%3E%3Cpath d='M18.6 2.6l1.6 3.4'/%3E%3Cpath d='M11 12.5l-4.5 9M11 12.5l4.5 9M11 12.5v9'/%3E%3C/svg%3E")}
+#publications .rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.5h8l4.5 4.5v14.5H6z'/%3E%3Cpath d='M14 2.5V7h4.5M9 12h6.5M9 15.5h6.5M9 19h4'/%3E%3C/svg%3E")}
+#outreach .rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4h17v11.5H11l-5 4.5v-4.5H3.5z'/%3E%3Cpath d='M12 6.5c.3 2.2.9 2.8 3 3-2.1.3-2.7.9-3 3.1-.3-2.2-.9-2.8-3-3.1 2.1-.2 2.7-.8 3-3z' fill='black' stroke='none'/%3E%3C/svg%3E")}
+#about .rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.6' fill='black' stroke='none'/%3E%3C/svg%3E")}
+.contact .rail{--sym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3.8 6.2L12 13l8.2-6.8'/%3E%3C/svg%3E")}
+.contact .rail::before{background:#a9bdd6}
+.rail::before{transition:background .3s}
+section.on .rail::before{background:var(--ha-dot)}
+.contact.on .rail::before{background:#b9a6ff}
+h2{font:600 clamp(34px,4.4vw,52px)/1.05 var(--serif);letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.intro{margin-top:20px;max-width:62ch;color:var(--muted)}
+.intro strong{color:var(--ink);font-weight:500}
+.block{margin-top:56px}
+
+/* Investigación */
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.interests li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px var(--gap);margin-top:48px;padding-top:24px;border-top:2px solid var(--ink);align-items:start}
+.th{font:600 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.02em;margin-top:6px;text-wrap:balance}
+.thesis p:not(.small){font-size:16px;color:var(--muted)}
+.thesis .small{margin-top:12px}
+.projects li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.projects h4{font-size:17px;font-weight:600;line-height:1.4}
+.projects p{font-size:15px;color:var(--muted);margin-top:4px}
+.projects a{font-size:14px}
+
+/* Observación */
+.summary{margin-top:20px;font:400 clamp(20px,2vw,24px)/1.4 var(--serif);max-width:44ch}
+.summary strong{font-weight:600;color:var(--ha)}
+.log{margin-top:36px;border-top:2px solid var(--ink)}
+.log>li{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,2.2fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.log h4{font-size:17px;font-weight:600;line-height:1.4}
+.log .site{display:block;font-size:14px;color:var(--muted)}
+.items{display:grid;gap:12px}
+.abbr-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px var(--gap);margin-top:44px}
+.abbr{display:grid;gap:2px;align-content:start;font-size:13px;line-height:1.5;color:var(--muted)}
+.abbr p{font-size:13px;color:var(--muted);margin-bottom:4px}
+.abbr div{display:flex;gap:10px}
+.abbr dt{flex:none;min-width:50px;font-weight:500;color:color-mix(in srgb,var(--ink) 70%,var(--bg))}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:start}
+.it .what{font-size:15px}
+.it .what strong{font-weight:600;margin-right:6px}
+.it .what span{display:block;font-size:14px;color:var(--muted)}
+.count{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.count.live{color:var(--ha);font-weight:500}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;font-weight:400;color:var(--muted);border-top:0;border-bottom:2px solid var(--ink);padding-top:0}
+td.yr{font-weight:600;white-space:nowrap}
+
+/* Publicaciones y difusión */
+.list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list .d{font-size:14px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.list h4{font-size:17px;font-weight:500;line-height:1.45}
+.list p{font-size:15px;color:var(--muted);margin-top:2px}
+.list .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px;font-size:14px}
+.list .links a{color:var(--sea)}
+
+/* Sobre mí */
+.about-text{margin-top:24px;max-width:62ch;font-size:18px;line-height:1.75}
+.about-text p+p{margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.skills div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.skills dt{font-weight:600;font-size:15px}
+.skills dd{font-size:15px;color:var(--muted)}
+
+.away p{margin-top:14px;font:400 clamp(20px,2vw,24px)/1.4 var(--serif);max-width:44ch}
+
+/* Mapa del recorrido */
+.route{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,1fr);gap:24px var(--gap);margin-top:20px;align-items:start}
+.stops{align-self:start}
+.map{position:relative;height:420px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:13px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.stops li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.stops li::before{content:"";width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--sea)}
+.stops .now::before{background:var(--ha-dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--ha-dot) 25%,var(--bg))}
+.stops b{font-weight:600}
+.stops span{display:block;font-size:14px;color:var(--muted)}
+.stops .now b{color:var(--ha)}
+@media (max-width:1000px){.route{grid-template-columns:minmax(0,1.5fr) minmax(190px,1fr)}}
+@media (max-width:640px){.route{grid-template-columns:1fr}}
+
+/* Contacto: la única superficie azul */
+.contact{background:var(--night);color:#eef3fa;padding-block:clamp(72px,10vw,120px)}
+.contact .rail{color:#a9bdd6;position:static}
+.contact h2{font-size:clamp(22px,2.4vw,28px);font-weight:400}
+.email{display:inline-block;margin-top:10px;font:600 clamp(36px,7vw,88px)/1.1 var(--serif);letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid #ffffff66;overflow-wrap:anywhere}
+.email:hover{color:#fff;border-color:var(--ha-dot)}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px var(--gap)}
+.cbody .head{grid-column:1/-1}
+.cbody .loc{color:#a9bdd6}
+.plinks a{display:flex;justify-content:space-between;align-items:center;min-height:54px;border-bottom:1px solid #ffffff2e;text-decoration:none;font-weight:500}
+.plinks li:first-child a{border-top:1px solid #ffffff2e}
+.plinks a:hover{color:#fff}
+.plinks small{display:block;font-size:13px;font-weight:400;color:#a9bdd6}
+footer{background:#050e1c;color:#8ea3bd;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:22px 0 28px}
+.foot a{text-decoration:none}
+
+@media (max-width:900px){
+  :root{--rail:100px}
+  .feature{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .top-in{flex-wrap:wrap;gap:0 16px;min-height:auto;padding-top:10px}
+  .nav{flex-basis:100%;gap:20px}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero-text{padding-top:40px}
+  .lay{grid-template-columns:1fr;gap:12px}
+  .rail{position:static;display:flex;align-items:center;gap:10px;padding:0}
+  .rail::before{margin:0;width:16px;height:16px}
+  .log>li{grid-template-columns:1fr}
+  .it{grid-template-columns:minmax(0,1fr) auto}
+  .projects li,.list li{grid-template-columns:1fr;gap:4px}
+  .skills div{grid-template-columns:1fr;gap:2px}
+  .cbody{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);flex:none}.stack tr{border-top:1px solid var(--line)}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Antonella Schenone Zanuzzi","jobTitle":"Student Support Astronomer","affiliation":{"@type":"Organization","name":"Nordic Optical Telescope"},"email":"mailto:asz@not.iac.es","sameAs":["https://orcid.org/0009-0007-1456-7701","https://www.linkedin.com/in/antonella-schenone-zanuzzi","https://scixplorer.org/search?q=author%3A%22schenone-zanuzzi%22"],"knowsAbout":["Compact objects","Interacting binaries","Stellar evolution","Time-domain astronomy","Photometry","Spectroscopy","Astronomical data science"]}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="#top">Antonella Schenone Zanuzzi</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#research">Research</a><a href="#observing">Observing</a><a href="#publications">Publications</a><a href="#outreach">Outreach</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== PORTADA ===================== -->
+<section class="hero" aria-labelledby="name">
+  <svg class="sky" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".4"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient></defs><g id="sky-stars"></g></svg>
+  <div class="scene-box" style="order:2">
+  <svg class="scene" viewBox="0 260 1600 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040b1b"/><stop offset=".37" stop-color="#0a2448"/><stop offset="1" stop-color="#1f5486"/></linearGradient>
+      <radialGradient id="milky" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".22"/><stop offset=".6" stop-color="#9fbcef" stop-opacity=".07"/><stop offset="1" stop-color="#9fbcef" stop-opacity="0"/></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".45"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cloudA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f83ab"/><stop offset="1" stop-color="#2d5784"/></linearGradient>
+      <linearGradient id="cloudB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c1dc"/><stop offset="1" stop-color="#6d90b8"/></linearGradient>
+      <linearGradient id="cloudC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6f2"/><stop offset="1" stop-color="#9db6d3"/></linearGradient>
+      <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d36"/><stop offset="1" stop-color="#050f1f"/></linearGradient>
+      <linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f0f8"/><stop offset=".6" stop-color="#b8c9dc"/><stop offset="1" stop-color="#7f97b3"/></linearGradient>
+    </defs>
+    <ellipse cx="1080" cy="420" rx="620" ry="95" transform="rotate(-10 1080 420)" fill="url(#milky)"/>
+    <g id="stars"></g>
+    <!-- Teide a lo lejos -->
+    <path d="M1170 500 L1302 430 L1322 426 L1340 432 L1480 500 Z" fill="#2a5a8a"/>
+    <path d="M1302 430 L1322 426 L1340 432 L1330 446 L1312 444 Z" fill="#7a9cc2"/>
+    <!-- Mar de nubes, fondo -->
+    <path d="M0 500 C140 482 260 494 400 486 S700 470 860 484 S1180 492 1340 480 S1540 486 1600 482 V700 H0 Z" fill="url(#cloudA)"/>
+    <!-- Roque de los Muchachos -->
+    <g transform="translate(230 0)">
+    <path d="M-300 640 L0 560 C120 520 220 470 330 432 C380 414 420 398 470 392 C520 388 560 396 600 410 C690 440 780 486 900 540 C960 568 1000 592 1040 620 L1040 700 H-300 Z" fill="url(#ridge)"/>
+    <path d="M330 432 C380 414 420 398 470 392 C520 388 560 396 600 410" fill="none" stroke="#2c4f7a" stroke-width="2"/>
+    <!-- Nordic Optical Telescope: edificio circular bajo, banda de compuertas, pasarela y cúpula metálica -->
+    <g>
+      <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4ecf5"/><stop offset=".55" stop-color="#b9c9db"/><stop offset="1" stop-color="#7d93ae"/></linearGradient>
+        <clipPath id="not-base"><rect x="404" y="372" width="74" height="30"/></clipPath>
+      </defs>
+      <rect x="404" y="372" width="74" height="30" fill="url(#metal)"/>
+      <g clip-path="url(#not-base)" stroke="#0b1d36" stroke-opacity=".12" stroke-width="1">
+        <path d="M407 372v30M410 372v30M413 372v30M416 372v30M419 372v30M422 372v30M425 372v30M428 372v30M431 372v30M434 372v30M437 372v30M440 372v30M443 372v30M446 372v30M449 372v30M452 372v30M455 372v30M458 372v30M461 372v30M464 372v30M467 372v30M470 372v30M473 372v30M476 372v30"/>
+      </g>
+      <path d="M466 400 L478 384" stroke="#0b1d36" stroke-opacity=".35" stroke-width="1.2"/>
+      <rect x="401" y="358" width="80" height="14" fill="url(#metal)"/>
+      <g fill="#8fa6c1" stroke="#0b1d36" stroke-opacity=".25" stroke-width=".6">
+        <rect x="404" y="360" width="9" height="10"/><rect x="415" y="360" width="4.5" height="10"/><rect x="421.5" y="360" width="9" height="10"/><rect x="432.5" y="360" width="4.5" height="10"/><rect x="439" y="360" width="9" height="10"/><rect x="450" y="360" width="4.5" height="10"/><rect x="456.5" y="360" width="9" height="10"/><rect x="467.5" y="360" width="4.5" height="10"/><rect x="474" y="360" width="5" height="10"/>
+      </g>
+      <rect x="398" y="371" width="86" height="2.4" fill="#0b1d36" opacity=".7"/>
+      <path d="M404 358 a37 37 0 0 1 74 0 Z" fill="url(#dome)"/>
+      <path d="M435 322.5 h11 v35.5 h-11 Z" fill="#8aa1bd"/>
+      <path d="M435 340 h11" stroke="#0b1d36" stroke-opacity=".3" stroke-width=".8"/>
+      <path d="M404 358 h74" stroke="#0b1d36" stroke-opacity=".25" stroke-width=".8"/>
+    </g>
+    </g>
+    <!-- Mar de nubes, delante -->
+    <path d="M0 600 C160 572 300 590 460 578 S760 556 960 574 S1280 590 1440 572 S1560 578 1600 576 V700 H0 Z" fill="url(#cloudB)"/>
+    <path d="M0 650 C180 628 340 646 520 636 S860 618 1060 634 S1380 648 1600 632 V700 H0 Z" fill="url(#cloudC)"/>
+  </svg>
+  </div>
+  <div class="wrap hero-text" style="order:1">
+    <h1 id="name"><span>Antonella</span><span>Schenone Zanuzzi</span></h1>
+    <p class="role">Astrophysicist working on compact objects and interacting binaries.</p>
+    <p class="where"><strong class="hl">Student Support Astronomer</strong> at the Nordic Optical Telescope (NOT), Roque de los Muchachos Observatory, La Palma.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- ===================== INVESTIGACIÓN ===================== -->
+<section class="section" id="research" aria-labelledby="research-title">
+  <div class="lay">
+    <p class="rail" aria-hidden="true">Research</p>
+    <div>
+      <h2 id="research-title">Finding black holes that have gone quiet.</h2>
+      <p class="intro">I study stellar and compact-object systems through <strong>photometry and spectroscopy</strong>: quiescent stellar-mass black hole candidates, variable stars and massive binaries. I develop photometric selection methods, apply machine-learning techniques and analyse high-resolution spectra.</p>
+      <ul class="interests" aria-label="Research interests">
+        <li>Compact objects</li><li>Interacting binaries</li><li>Stellar evolution</li><li>Time-domain and survey astronomy</li><li>Photometric and spectroscopic techniques</li><li>Astronomical data science</li>
+      </ul>
+
+      <div class="feature">
+        <div>
+          <p class="small">Master’s thesis, 2026 · Grade 9.9/10</p>
+          <h4 class="th">Tools for selecting quiescent black hole candidates in the Mini-HAWKs survey</h4>
+        </div>
+        <div class="thesis">
+          <p>I combined synthetic populations of black holes and cataclysmic variables with catalogue analysis to refine Hα colour–colour selection criteria, using MCMC modelling and PCA-based diagnostics to characterise contaminants.</p>
+          <p class="small">Supervised by Gastón J. Escobar and Sara Navarro Umpiérrez (IAC). MSc in Observational and Instrumental Astrophysics, Universidad de La Laguna (ULL).</p>
+          <p style="margin-top:8px"><a class="lk" href="https://riull.ull.es/xmlui/handle/915/47159" target="_blank" rel="noopener noreferrer">Read the thesis <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Other projects</h3>
+        <!-- Para añadir un proyecto: copia un <li> completo y cambia el texto. -->
+        <ul class="projects">
+          <li><span class="small">2025<br>CEFCA, Teruel</span><div><h4>A colour-based variable-star classifier with Gaia DR3 and J-PLUS</h4><p>Balanced random forests, k-nearest neighbours and multilayer perceptrons, with PCA-based diagnostics of class separation. Summer research studentship supervised by Alessandro Ederoclite.</p></div></li>
+          <li><span class="small">2024<br>Padova</span><div><h4>Fundamental parameters of the massive binary HD 114886A</h4><p>Radial velocities and orbital parameters from 45 high-resolution spectra taken in Chile and Argentina, with Python and IRAF. Bachelor’s thesis supervised by A. P. Milone, C. E. Putkuri and R. C. Gamen.</p><a href="https://hdl.handle.net/20.500.12608/68232" target="_blank" rel="noopener noreferrer">Read the thesis ↗</a></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OBSERVACIÓN ===================== -->
+<section class="section" id="observing" aria-labelledby="observing-title">
+  <div class="lay">
+    <p class="rail" aria-hidden="true">Observing</p>
+    <div>
+      <h2 id="observing-title">Nights at the telescope.</h2>
+      <p class="summary" id="obs-summary">Observing nights across Canary Islands and Argentine observatories.</p>
+      <!-- Las filas salen de la lista OBS en el script del final: añade una entrada allí y el resumen se recalcula solo. -->
+      <ul class="log" id="log"></ul>
+
+      <div class="block">
+        <h3>Observing proposals</h3>
+        <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Semester</th><th>Programme</th><th>Role</th><th>Time requested</th></tr></thead>
+          <tbody>
+            <tr><td class="yr" data-l="Semester">2027A</td><td data-l="Programme">Multi-technique optical characterisation of Be/X-ray binary outbursts. CATESP-2027A-151, PI C. Martínez-Sebastián (IAC)</td><td data-l="Role" class="nowrap">Co-I</td><td data-l="Time">NOT/ALFOSC 10 h, NOT/FIES 10 h, GTC/HiPERCAM 9 h (ToO)</td></tr>
+            <tr><td class="yr" data-l="Semester">2026B</td><td data-l="Programme">Multi-technique optical characterisation of Be/X-ray binary outbursts. CATESP-2026B-50, PI C. Martínez-Sebastián (IAC)</td><td data-l="Role" class="nowrap">Co-I</td><td data-l="Time">NOT/FIES 6 h, NOT/ALFOSC 10 h, GTC/HiPERCAM 9 h (ToO)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small" style="margin-top:10px">Co-I: co-investigator.</p>
+      </div>
+      <div class="abbr-wrap">
+        <dl class="abbr" aria-label="Observatories">
+          <p>Observatories</p>
+          <div><dt>ORM</dt><dd>Observatorio del Roque de los Muchachos, La Palma, Spain</dd></div>
+          <div><dt>OT</dt><dd>Observatorio del Teide, Tenerife, Spain</dd></div>
+          <div><dt>CASLEO</dt><dd>Complejo Astronómico El Leoncito, San Juan, Argentina</dd></div>
+          <div><dt>LCO</dt><dd>Las Cumbres Observatory</dd></div>
+        </dl>
+        <dl class="abbr" aria-label="Telescopes">
+          <p>Telescopes</p>
+          <div><dt>GTC</dt><dd>Gran Telescopio Canarias</dd></div>
+          <div><dt>WHT</dt><dd>William Herschel Telescope</dd></div>
+          <div><dt>IAC80</dt><dd>IAC 80 cm telescope</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PUBLICACIONES ===================== -->
+<section class="section" id="publications" aria-labelledby="pub-title">
+  <div class="lay">
+    <p class="rail" aria-hidden="true">Publications</p>
+    <div>
+      <h2 id="pub-title">Publications</h2>
+      <p class="intro">Scientific outputs indexed in SciX.</p>
+      <!-- Para añadir un artículo: copia este <li> y pon año, título, revista, autores y enlace. -->
+      <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
+        <li><span class="d">2025</span><div><h4>NASA General Coordinates Network (GCN) Circular</h4><p>Co-author. Follow-up observations and scientific reporting of an astronomical transient.</p><div class="links"><a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX record ↗</a></div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIFUSIÓN ===================== -->
+<section class="section" id="outreach" aria-labelledby="out-title">
+  <div class="lay">
+    <p class="rail" aria-hidden="true">Outreach</p>
+    <div>
+      <h2 id="out-title">Talking about stars.</h2>
+      <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
+        <li><span class="d">May 2026</span><div><h4>Design coordinator, Pint of Science Tenerife</h4><p>San Cristóbal de La Laguna</p><div class="links"><a href="https://pintofscience.es/dondeequipos/equipo/Equipo%20STA.%20C.%20DE%20TENERIFE%20-%20Sta.%20C.%20de%20Tenerife" target="_blank" rel="noopener noreferrer">Pint of Science team ↗</a></div></div></li>
+        <li><span class="d">Feb 2026</span><div><h4>Invited speaker, International Day of Women and Girls in Science</h4><p>CEIP Juan Cruz Ruiz, Tenerife</p><div class="links"><a href="https://www3.gobiernodecanarias.org/medusa/edublog/ceipjuancruzruiz/?p=11488" target="_blank" rel="noopener noreferrer">School activity ↗</a></div></div></li>
+        <li><span class="d">Nov 2025</span><div><h4>“Somos gofio de estrellas”, on the formation of the chemical elements</h4><p>Public talk, Tagoror de Palique II, La Laguna</p></div></li>
+        <li><span class="d">Aug 2025</span><div><h4>Media appearances on RTVE Aragón and Diario de Teruel</h4><p>About the CEFCA summer studentship, Teruel</p><div class="links"><a href="https://www.rtve.es/play/videos/noticias-aragon/noticias-aragon-25-08-25/16706377/" target="_blank" rel="noopener noreferrer">RTVE Aragón ↗</a><a href="https://www.diariodeteruel.es/teruel/el-cefca-abre-las-puertas-y-orienta-hacia-la-carrera-cientifica-a-jovenes-investigadores-con-talento" target="_blank" rel="noopener noreferrer">Diario de Teruel ↗</a></div></div></li>
+        <li><span class="d">Jul 2025</span><div><h4>“VFTS 102”, a video on a rapidly rotating massive star</h4><p>IAC blog series “Las huellas dactilares de las estrellas”</p><div class="links"><a href="https://www.iac.es/es/blog/vialactea/2025/07/las-huellas-dactilares-de-las-estrellas" target="_blank" rel="noopener noreferrer">IAC blog ↗</a></div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOBRE MÍ ===================== -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="lay">
+    <p class="rail" aria-hidden="true">About</p>
+    <div>
+      <h2 id="about-title">From Santiago to La Palma.</h2>
+      <div class="about-text">
+        <p>I am Chilean and Italian, but I feel more Argentinian. I was born in Chile, grew up in Argentina, and at 19 moved to Europe on my own. I spent a few years working, mostly in hospitality, before studying Astronomy at the Università degli Studi di Padova, with a semester at the Universidad Nacional de La Plata. I then completed an MSc in Observational and Instrumental Astrophysics at the Universidad de La Laguna.</p>
+        <p>Since July 2026 I have been a Student Support Astronomer at the Nordic Optical Telescope through the Johannes Andersen Programme: a year combining an independent research project with service observing and telescope operations.</p>
+      </div>
+
+      <div class="block">
+        <h3>The road here</h3>
+        <!-- Para cambiar el recorrido: edita la lista STOPS en el script del final. -->
+        <figure class="route">
+          <div class="map" id="map-box"><svg id="map" role="img" aria-labelledby="map-t map-d"><title id="map-t">Places I have lived, from Santiago de Chile to La Palma</title><desc id="map-d">Places I have lived: Santiago, Córdoba, Turin, Padova, La Plata, Barcelona, Tenerife, Teruel and La Palma.</desc></svg></div>
+          <ol class="stops" id="stops"></ol>
+        </figure>
+      </div>
+
+      <div class="block">
+        <h3>Education and fellowships</h3>
+        <ul class="list">
+          <li><span class="d v">2026–now</span><div><h4>Student Support Astronomer, Johannes Andersen Programme</h4><p>Nordic Optical Telescope, La Palma, Spain</p></div></li>
+          <li><span class="d">2025</span><div><h4>Summer Research Studentship in Astrophysics</h4><p>Centro de Estudios de Física del Cosmos de Aragón (CEFCA), Teruel, Spain</p></div></li>
+          <li><span class="d">2024–2026</span><div><h4>MSc in Observational and Instrumental Astrophysics</h4><p>Universidad de La Laguna, Tenerife, Spain</p></div></li>
+          <li><span class="d">2023</span><div><h4>Ulisse mobility scholarship</h4><p>Facultad de Ciencias Astronómicas y Geofísicas, Universidad Nacional de La Plata, Argentina</p></div></li>
+          <li><span class="d">2019–2024</span><div><h4>BSc in Astronomy</h4><p>Università degli Studi di Padova, Italy</p></div></li>
+        </ul>
+      </div>
+
+      <div class="block">
+          <h3>Meetings and training</h3>
+          <ul class="list">
+            <li><span class="d">Nov 2026</span><div><h4>XXXVII Canary Islands Winter School of Astrophysics</h4><p>Participant and local organising committee member, IAC</p><div class="links"><a href="https://meetings.iac.es/winterschool/2026/" target="_blank" rel="noopener noreferrer">Winter School ↗</a></div></div></li>
+            <li><span class="d">Sep 2026</span><div><h4>Astronomy Competence Centre scientific training event</h4><p>Observatoire Astronomique de Strasbourg, France</p><div class="links"><a href="https://indico.in2p3.fr/event/38575/overview" target="_blank" rel="noopener noreferrer">Event ↗</a></div></div></li>
+            <li><span class="d">Jan 2026</span><div><h4>4th Iberian White Dwarfs Working Group Meeting</h4><p>IAC / ULL, Tenerife</p><div class="links"><a href="https://sites.google.com/view/iwd-wg/home/meetings/meeting202601" target="_blank" rel="noopener noreferrer">Meeting ↗</a></div></div></li>
+            <li><span class="d">Nov 2023</span><div><h4>XVII Latin American Regional IAU Meeting</h4><p>Montevideo, Uruguay</p><div class="links"><a href="https://rrla-larim-2023.uy/" target="_blank" rel="noopener noreferrer">Meeting ↗</a></div></div></li>
+            <li><span class="d">2024–2026</span><div><h4>Student representative, MSc in Astrophysics</h4><p>Departamento de Astrofísica, Universidad de La Laguna</p></div></li>
+          </ul>
+      </div>
+
+      <div class="block">
+          <h3>Skills</h3>
+          <dl class="skills">
+            <div><dt>Programming and data</dt><dd>Python (NumPy, SciPy, pandas, Astropy, Matplotlib, scikit-learn), supervised machine learning, MCMC, PCA, variability analysis</dd></div>
+            <div><dt>Photometry and spectroscopy</dt><dd>Catalogue-based colour selection, radial velocities, spectroscopic calibration</dd></div>
+            <div><dt>Software</dt><dd>IRAF/PyRAF, DS9, TOPCAT, Aladin, Stellarium, Git, LaTeX, Linux</dd></div>
+            <div><dt>Archives</dt><dd>VizieR, SIMBAD, Gaia Archive, cross-matching</dd></div>
+            <div><dt>Languages</dt><dd>Spanish (native), Italian (advanced), English (B1 certified)</dd></div>
+          </dl>
+      </div>
+
+      <div class="block away">
+        <h3>Away from the telescope</h3>
+        <p>Swing and tango, climbing, hiking and travelling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap lay">
+    <p class="rail" aria-hidden="true">Contact</p>
+    <div class="cbody">
+      <div class="head">
+        <h2 id="contact-title">Write to me</h2>
+        <a class="email" href="mailto:asz@not.iac.es">asz@not.iac.es</a>
+      </div>
+      <p class="loc">Nordic Optical Telescope<br>Roque de los Muchachos Observatory<br>La Palma, Canary Islands, Spain</p>
+      <ul class="plinks">
+        <li><a href="https://orcid.org/0009-0007-1456-7701" target="_blank" rel="noopener noreferrer"><span>ORCID<small>0009-0007-1456-7701</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/antonella-schenone-zanuzzi" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>antonella-schenone-zanuzzi</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer"><span>SciX<small>Publication record</small></span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Antonella Schenone Zanuzzi</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+  /* ---------- Noches de observación: cada grupo es un bloque; añade campañas dentro de items ----------
+     nights: número de noches (súmalas aquí) · kind: 'night' | 'sun' (solar) | 'remote' | 'live' (en curso)
+     obs: observatorio (para contar cuántos distintos) */
+  const OBS = [
+    {name:'NOT', site:'ORM, La Palma', items:[
+      {what:'Service observing and telescope operations', note:'ALFOSC, FIES and NOTCam · since July 2026', nights:23, kind:'live', label:'23 nights, ongoing', obs:'ORM'}
+    ]},
+    {name:'Mercator', site:'ORM, La Palma', items:[
+      {what:'HERMES spectroscopy run', note:'CATESP 2026B-33, PI M. Abdul-Masih · Nov 2026', nights:3, kind:'night', obs:'ORM'}
+    ]},
+    {name:'MSc training', site:'ULL, 2024–2026', items:[
+      {tel:'NOT', what:'Hands-on telescope operation', note:'ORM', nights:1, kind:'night', obs:'ORM'},
+      {tel:'GTC', what:'Observations and operator shadowing', note:'ORM', nights:1, kind:'night', obs:'ORM'},
+      {tel:'WHT', what:'Observations and operator shadowing', note:'ORM', nights:1, kind:'night', obs:'ORM'},
+      {tel:'IAC80', what:'Hands-on telescope operation', note:'OT', nights:3, kind:'night', obs:'OT'},
+      {tel:'GREGOR', what:'Solar observing and operator shadowing', note:'OT', nights:1, kind:'sun', label:'Solar', obs:'OT'},
+      {tel:'LCO', what:'Preparing and running scheduled observations', note:'Remote', nights:1, kind:'remote', label:'Remote', obs:'LCO'}
+    ]},
+    {name:'CASLEO', site:'San Juan, Argentina', items:[
+      {tel:'Jorge Sahade', what:'High-resolution spectroscopy of Galactic O and WN stars', note:'OWN Survey, JS-2023A-01, PI R. C. Gamen · Jun 2023', nights:7, kind:'night', obs:'CASLEO'}
+    ]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const log = document.getElementById('log');
+  const item = o => {
+    const lab = o.label || `${o.nights} night${o.nights === 1 ? '' : 's'}`;
+    return `<div class="it"><div class="what">${o.tel ? `<strong>${esc(o.tel)}</strong>` : ''}${esc(o.what)}<span>${esc(o.note)}</span></div><div class="count${o.kind === 'live' ? ' live' : ''}">${esc(lab)}</div></div>`;
+  };
+  log.innerHTML = OBS.map(g => `<li><div><h4${g.items.some(i => i.kind === 'live') ? ' class="v"' : ''}>${esc(g.name)}</h4><span class="site">${esc(g.site)}</span></div><div class="items">${g.items.map(item).join('')}</div></li>`).join('');
+  const all = OBS.flatMap(g => g.items);
+  const nights = all.filter(o => o.kind === 'night' || o.kind === 'live').reduce((a, o) => a + o.nights, 0);
+  const sites = new Set(all.filter(o => o.kind !== 'remote').map(o => o.obs)).size;
+  document.getElementById('obs-summary').innerHTML = `<strong>${nights} nights</strong> at the telescope across <strong>${sites} observatories</strong>.`;
+
+  /* ---------- Cielo real desde el Roque de los Muchachos ----------
+     Mirando al sur a finales de abril, hacia las 23 h (tiempo sidéreo 12.5 h).
+     [nombre, azimut, altura en grados, magnitud]. Desde 2400 m el horizonte baja ~2.5°, por eso se ve Acrux. */
+  const SKY = [
+    ['Acrux',180.4,-1.9,.8],['Mimosa',177.8,1.5,1.25],['Gacrux',179.8,4.1,1.6],['Delta Crucis',181.9,2.4,2.8],['Epsilon Crucis',181.1,.8,3.6],
+    ['Hadar',168.6,-1.2,.6],['Menkent',159.3,21,2.06],['Epsilon Centauri',169.6,6.4,2.3],['Eta Centauri',156.6,13.4,2.3],['Zeta Centauri',165.4,11.5,2.55],['Gamma Centauri',178.1,12.2,2.2],['Delta Centauri',183.5,10.4,2.6],['Iota Centauri',169,23.5,2.75],
+    ['Gienah',184.7,43.6,2.6],['Kraz',178.7,37.8,2.65],['Algorab',180,44.7,2.95],['Minkar',185.9,38.4,3],
+    ['Spica',159.6,47.9,.97],['Gamma Hydrae',165.9,36.8,3],['Pi Hydrae',155.1,29.9,3.25],['Nu Hydrae',211.6,38.9,3.1],['Alphard',236.7,32.3,2],
+    ['Delta Crateris',203.8,43.2,3.6],['Alpha Lupi',158.1,8.3,2.3],['Beta Lupi',153.4,10.4,2.7],
+    ['Zubenelgenubi',138.2,33.7,2.75],['Zubeneschamali',127.1,34.5,2.6],
+    ['Antares',128.1,10.4,1],['Dschubba',129.6,17.9,2.3],['Acrab',126.6,18.9,2.6],['Pi Scorpii',132.5,15.7,2.9],['Tau Scorpii',128.6,8.1,2.8],['Sigma Scorpii',128.6,12.3,2.9],
+    ['Suhail',214.2,4.3,2.2],['Mu Velorum',196.6,8.5,2.7]
+  ];
+  const TINT = {Antares:'#ffb48c', Gacrux:'#ffd3a6', Alphard:'#ffd9b3', Kraz:'#fff0d6', Menkent:'#fff0d6'};
+  const brightStars = W => {
+    const box = document.querySelector('.scene-box'); if (!box) return '';
+    const Hs = box.offsetHeight, top = box.offsetTop, sc = Math.max(W / 1600, Hs / 440);
+    const horizon = top + Hs - (700 - 486) * sc, x180 = (W - 1600 * sc) / 2 + 1050 * sc;
+    const k = Math.max(8, (horizon - 30) / 55);
+    return SKY.map(([n, az, alt, m]) => {
+      const a = alt + 2.5; if (a < .3) return '';
+      const x = x180 + (az - 180) * k, y = horizon - a * k; if (x < -8 || x > W + 8 || y < 4) return '';
+      const r = Math.max(1.1, 3.3 - .7 * m), c = TINT[n] || '#eef3ff';
+      return `${m < 2.2 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 3.4).toFixed(1)}" fill="url(#halo)"/>` : ''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${c}"/>`;
+    }).join('');
+  };
+
+  /* ---------- Estrellas de la portada ---------- */
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = [];
+  for (let i = 0; i < 180; i++) {
+    const x = rnd() * 1600, y = 262 + rnd() * 220, r = .35 + rnd() * .55;
+    stars.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.2 + rnd() * .4).toFixed(2)}"/>`);
+  }
+  document.getElementById('stars').innerHTML = stars.join('');
+  const hero = document.querySelector('.hero'), far = [];
+  const paintSky = () => { const W = hero.clientWidth, H = hero.clientHeight; seed = 11; far.length = 0;
+    for (let i = 0; i < Math.round(W * H / 11000); i++) far.push(`<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * H).toFixed(1)}" r="${(.3 + rnd() * .5).toFixed(2)}" fill="#fff" opacity="${(.15 + rnd() * .35).toFixed(2)}"/>`);
+    document.getElementById('sky-stars').innerHTML = far.join('') + brightStars(W); };
+  const roSky = new ResizeObserver(paintSky); roSky.observe(hero);
+
+  /* ---------- Mapa del recorrido: edita aquí las paradas ----------
+     lab: dónde va el nombre en Sudamérica (l izquierda, r derecha, t arriba, b abajo). Las ciudades de Europa y Canarias se etiquetan solas en una columna. */
+  const STOPS = [
+    {c:'Santiago', k:'Chile', lon:-70.65, lat:-33.45, t:'Born', lab:'b'},
+    {c:'Córdoba', k:'Argentina', lon:-64.18, lat:-31.42, t:'Grew up', lab:'r'},
+    {c:'Turin', k:'Italy', lon:7.68, lat:45.07, t:'Lived and worked', lab:'tl', labN:'l'},
+    {c:'Padova', k:'Italy', lon:11.88, lat:45.41, t:'Bachelor’s in Astronomy', lab:'tr', labN:'b'},
+    {c:'La Plata', k:'Argentina', lon:-57.95, lat:-34.92, t:'Exchange semester', lab:'r'},
+    {c:'Barcelona', k:'Spain', lon:2.17, lat:41.39, t:'Lived and worked', lab:'r'},
+    {c:'Tenerife', k:'Spain', lon:-16.40, lat:28.40, t:'Master’s in Astrophysics', lab:'r'},
+    {c:'Teruel', k:'Spain', lon:-1.11, lat:40.34, t:'Fellowship at CEFCA', lab:'l'},
+    {c:'La Palma', k:'Spain', lon:-17.86, lat:28.68, t:'Fellowship at the NOT', lab:'t', now:true}
+  ];
+  document.getElementById('stops').innerHTML = STOPS.map(p => `<li${p.now ? ' class="now"' : ''}><div><b>${esc(p.c)}</b>, ${esc(p.k)}<span>${esc(p.t)}</span></div></li>`).join('');
+  /* Costas simplificadas (lon, lat), dibujadas con curvas suaves */
+  const LAND = [
+    // Sudamérica
+    [[-77.4,8.7],[-76,9.5],[-75.5,10.5],[-74.8,11.1],[-73.5,11.3],[-71.6,12.4],[-70.2,11.6],[-68.4,10.6],[-66.2,10.6],[-64,10.6],[-62.5,10.7],[-61.9,10],[-60.8,8.5],[-59,8],[-57.5,6],[-55,5.9],[-53,5.5],[-51.6,4.2],[-50.5,1.8],[-49.9,0],[-48.5,-1],[-46,-1],[-44.3,-2.5],[-41.5,-2.9],[-39,-3.6],[-37.2,-4.9],[-35.2,-5.5],[-34.8,-7.2],[-35.1,-9],[-36.4,-10.5],[-38.5,-13],[-39,-15],[-39.2,-17.7],[-39.8,-19.5],[-40.9,-21.9],[-42,-22.9],[-44.5,-23.3],[-46.5,-24],[-48.5,-25.8],[-48.7,-28.3],[-50,-30],[-51.2,-31.6],[-52.6,-33.2],[-53.5,-34],[-54.9,-34.9],[-56.3,-34.9],[-57.8,-34.4],[-58.4,-34.6],[-57.2,-35.3],[-56.7,-36.4],[-57.5,-38],[-58.8,-38.6],[-61.4,-38.9],[-62.3,-38.8],[-62.1,-40.6],[-63.8,-41.1],[-65.1,-41],[-64.4,-42.4],[-65,-43.5],[-65.5,-45],[-67.5,-46.5],[-66,-48],[-68,-50.1],[-69,-51.6],[-70,-53],[-72,-53.5],[-74.5,-52],[-75.2,-50],[-75.5,-47],[-74.5,-45],[-73.4,-42],[-73.6,-39],[-73.2,-37.2],[-72.6,-35.5],[-71.7,-33],[-71.5,-30],[-71.3,-28],[-70.6,-25.5],[-70.4,-23],[-70.2,-20],[-70.4,-18.4],[-71.4,-17.7],[-73.4,-16.4],[-75.2,-15.3],[-76.3,-13.5],[-77.2,-12],[-78.2,-10],[-79.5,-7.5],[-81.2,-6],[-81.3,-4.5],[-80.3,-3.4],[-80.2,-2.2],[-80.9,-1.1],[-80.1,0.8],[-79,1.5],[-78.8,2.5],[-77.6,4],[-77.3,6.6],[-77.9,7.4]],
+    // Panamá
+    [[-77.4,8.7],[-78.4,9.4],[-79.6,9.6],[-81,9],[-82,8.3],[-81,7.4],[-80,7.3],[-78.5,8.2],[-77.9,7.4]],
+    // Norteamérica (costa este)
+    [[-81,25.1],[-80.1,26.5],[-80.6,28.4],[-81.4,30.7],[-81.1,32],[-79.2,33.2],[-77.9,34],[-76.5,34.7],[-75.5,35.3],[-75.9,36.9],[-75.6,37.9],[-75.1,38.8],[-74,39.8],[-74,40.5],[-72,40.9],[-70,41.6],[-70,42],[-70.8,42.8],[-70.2,43.6],[-68.8,44.3],[-67,44.8],[-66,45.2],[-64.8,47.8],[-65,58],[-95,58],[-95,25]],
+    [[-66.2,43.8],[-65.3,43.5],[-63.5,44.6],[-61,45.3],[-60,46.2],[-60.6,47],[-61.5,45.9],[-63.5,45.7],[-64.5,45.3],[-66.2,44.4]],
+    [[-59.3,47.6],[-58,47.6],[-55.8,46.9],[-53.7,46.6],[-52.6,47.5],[-53.5,48.7],[-53,49.5],[-55.5,49.9],[-56.8,49.9],[-58.7,48.5]],
+    // Caribe
+    [[-84.9,21.9],[-83,23],[-80.5,23.2],[-78,22.3],[-75.6,21.1],[-74.2,20.2],[-75.6,19.9],[-77.7,19.9],[-77.2,20.6],[-78.6,21.6],[-81.5,22.2],[-84,21.8]],
+    [[-74.4,18.5],[-72.8,19.9],[-70,19.7],[-68.4,18.6],[-69.9,18.2],[-71.6,17.8],[-73,18.2],[-74.4,18.3]],
+    [[-78.3,18.4],[-76.3,18.2],[-76.8,17.9],[-78.2,18.2]],
+    [[-67.2,18.5],[-65.6,18.4],[-65.6,18],[-67.2,18]],
+    // África
+    [[-5.9,35.8],[-6.8,34.1],[-8.5,33.3],[-9.3,32.5],[-9.8,31.2],[-9.6,30.4],[-10.5,29.2],[-11.5,28.2],[-12.9,27.9],[-13.6,27.1],[-14.5,26.1],[-15,24.6],[-16,23.8],[-16.3,22.6],[-17,21.4],[-16.5,20],[-16.1,18.5],[-16.5,16.3],[-17.2,14.8],[-17.5,14.7],[-16.8,13.6],[-16.7,12.4],[-15.3,11.2],[-14.7,10.6],[-13.6,9.6],[-13.2,8.5],[-12.4,7.4],[-11.2,6.6],[-9.5,5.4],[-7.6,4.4],[-6,4.9],[-4,5.2],[-2,4.8],[0,5.6],[1.6,6.2],[3.4,6.4],[4.5,6.2],[5.6,4.9],[6.5,4.3],[7.6,4.5],[8.7,4.5],[9.6,3.9],[9.8,2.3],[9.4,1],[9.2,-0.5],[9.8,-2.4],[11.1,-3.9],[12.2,-5.8],[13.2,-8.6],[13.6,-10.8],[12.7,-13.4],[11.8,-16.5],[11.8,-18],[13.4,-20.9],[14.4,-22.9],[14.6,-25.8],[15.3,-27.3],[16.5,-28.6],[17.4,-30.7],[18.2,-32.4],[18.4,-34.1],[20,-34.8],[25,-34],[35,-30],[35,31],[25,31.8],[22,32.9],[20,32],[19,30.3],[15.6,31.6],[13,32.9],[11.1,33.3],[10.1,34.3],[11.1,35.2],[10.4,36.8],[9.8,37.3],[8.6,36.9],[5,36.8],[3,36.8],[1,36.5],[-1.2,35.3],[-2.2,35.1],[-4.4,35.2],[-5.3,35.9]],
+    // Europa
+    [[5,58],[4.5,52.5],[4,51.4],[2.5,51.1],[1.6,50.9],[1.6,50.2],[0.2,49.5],[-1.2,49.4],[-1.9,49.7],[-1.6,48.7],[-3,48.8],[-4.8,48.4],[-4.3,47.8],[-2.5,47.3],[-1.4,46.2],[-1.2,45.2],[-1.4,44],[-1.8,43.4],[-3.8,43.4],[-5.8,43.6],[-8,43.7],[-9.3,43],[-8.9,42],[-8.8,40.9],[-9.5,38.8],[-8.9,38.4],[-8.8,37],[-7.4,37.2],[-6.3,36.8],[-5.6,36],[-4.4,36.7],[-2.1,36.7],[-1.4,37.5],[-0.4,38.4],[0.2,38.8],[-0.3,39.5],[0.9,40.7],[2.2,41.4],[3.2,41.9],[3.1,43],[4.5,43.4],[6.2,43.1],[7.5,43.8],[8.8,44.4],[10.2,43.9],[10.5,42.9],[11.1,42.4],[12.3,41.6],[13.7,41.2],[14.6,40.6],[15.6,40],[15.9,39],[15.65,38],[16.1,38],[16.6,38.8],[17.1,39],[16.5,39.7],[17,40.5],[18,40.2],[18.5,40.1],[18,40.7],[17.2,40.9],[16,41.4],[15,42],[14.2,42.4],[13.6,43.5],[12.4,44.2],[12.3,45.2],[13.1,45.7],[13.7,45.6],[13.6,45.1],[14.3,45.3],[15.2,44.3],[15.9,43.6],[17.4,43],[18.5,42.4],[19.4,41.8],[19.4,40.4],[20.1,39.6],[20.7,39],[21.2,38.3],[21.7,36.8],[22.4,36.4],[23.1,36.8],[22.8,37.6],[23.5,38],[24,38.2],[22.9,39.4],[22.6,40.5],[23.7,40.2],[24.4,40.9],[27,41],[27,58]],
+    [[-5.7,50],[-4.2,50.4],[-3,50.7],[-1,50.8],[1.4,51.2],[1.7,52.6],[1.5,56],[-4,56],[-4.6,53.3],[-4.2,52.3],[-5.2,51.8],[-3.2,51.4],[-4.2,51.2],[-5.4,50.3]],
+    [[-10,51.6],[-8,51.6],[-6.2,52.2],[-6,54],[-10,54]],
+    [[12.4,38.1],[13.3,38.2],[15.6,38.3],[15.1,36.7],[14.3,37],[12.6,37.6]],
+    [[8.4,41.1],[9.8,41],[9.7,39.2],[9,39],[8.4,39.1]],
+    [[8.6,43],[9.4,43],[9.5,42.2],[9.2,41.4],[8.7,41.6]],
+    [[2.4,39.6],[3.5,39.9],[3.3,39.3],[2.6,39.4]],
+    [[23.5,35.6],[24.5,35.4],[26,35.2],[25.5,35],[24,35.2]]
+  ];
+  const ISLES = [[-17.86,28.68,.2],[-16.6,28.28,.3],[-17.23,28.12,.14],[-18,27.74,.13],[-15.6,27.95,.24],[-14,28.4,.26],[-13.6,29.05,.2],[-25.5,37.8,.25],[-28,38.6,.25],[-16.9,32.7,.2]];
+  const mapBox = document.getElementById('map-box'), mapSvg = document.getElementById('map');
+  const stopsList = document.getElementById('stops');
+  let lastKey = '';
+  const smooth = pts => {   // Catmull-Rom cerrado → curvas Bézier
+    const n = pts.length; let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d + 'Z';
+  };
+  const drawMap = () => {
+    const W = mapBox.clientWidth; if (!W) return;
+    const side = stopsList.offsetLeft > mapBox.offsetLeft + 10;   // lista al lado (pantalla ancha) o debajo (móvil)
+    const want = side ? stopsList.offsetHeight : 0;
+    const key = W + 'x' + want; if (key === lastKey) return; lastKey = key;
+    // Encuadre: longitudes -77..17 y desde 52° N hacia el sur hasta igualar el alto de la lista (como mucho hasta 60° S).
+    const minLon = 95, minLat = 95, maxLat = 112, top = 52, midLon = -30;
+    const kx = W / minLon;
+    const ky = kx * 1.04, H = Math.round(Math.max(minLat * ky, Math.min(want, maxLat * ky)));
+    const EXT = {lon0: midLon - W / kx / 2, lon1: midLon + W / kx / 2, lat1: top, lat0: top - H / ky};
+    mapBox.style.height = H + 'px';
+    const P = (lon, lat) => [(lon - EXT.lon0) * kx, (EXT.lat1 - lat) * ky];
+    const landFill = 'color-mix(in srgb,var(--sea) 20%,var(--bg))';
+    let g = '';
+    for (let lat = -40; lat <= 40; lat += 20) { const y = P(0, lat)[1]; g += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--sea)" stroke-opacity="${lat ? .08 : .16}" stroke-dasharray="${lat ? '2 5' : '0'}"/>`; }
+    for (let lon = -60; lon <= 0; lon += 20) { const x = P(lon, 0)[0]; g += `<line y1="0" y2="${H}" x1="${x}" x2="${x}" stroke="var(--sea)" stroke-opacity=".08" stroke-dasharray="2 5"/>`; }
+    const land = LAND.map(poly => `<path d="${smooth(poly.map(([lo, la]) => P(lo, la)))}"/>`).join('') +
+      ISLES.map(([lo, la, r]) => { const [x, y] = P(lo, la); return `<circle cx="${x}" cy="${y}" r="${Math.max(1.6, r * kx)}"/>`; }).join('');
+    const sz = W < 500 ? 12 : 13;
+    let t = '';
+    // Ciudades: Sudamérica con etiqueta directa; Europa y Canarias en una columna sobre el océano
+    const places = [], seen = new Set();
+    STOPS.forEach(p => { if (!seen.has(p.c)) { seen.add(p.c); places.push(p); } });
+    const near = places.filter(p => p.lon < -40), far = places.filter(p => p.lon >= -40);
+    const dot = p => { const [x, y] = P(p.lon, p.lat); return `<circle cx="${x}" cy="${y}" r="${W < 500 ? 3.2 : 4}" fill="${p.now ? 'var(--ha-dot)' : 'var(--sea)'}" stroke="var(--bg)" stroke-width="1.2"/>`; };
+    near.forEach(p => {
+      const [x, y] = P(p.lon, p.lat), L = {l:[-9, 4, 'end'], r:[9, 4, 'start'], t:[0, -10, 'middle'], b:[0, 18, 'middle']}[p.lab] || [9, 4, 'start'];
+      t += `<text x="${x + L[0]}" y="${y + L[1]}" text-anchor="${L[2]}" style="font-size:${sz}px">${esc(p.c)}</text>`;
+    });
+    const colX = P(-27, 0)[0], gap = sz + 9;
+    let lastY = -Infinity, lines = '';
+    far.map(p => ({p, xy: P(p.lon, p.lat)})).sort((a, b) => a.xy[1] - b.xy[1]).forEach(({p, xy}) => {
+      const ly = Math.max(xy[1], lastY + gap); lastY = ly;
+      lines += `<path d="M${colX + 5} ${ly - sz * .35}L${xy[0] - 5} ${xy[1]}" stroke="var(--muted)" stroke-opacity=".5" fill="none"/>`;
+      t += `<text x="${colX}" y="${ly}" text-anchor="end" style="font-size:${sz}px">${esc(p.c)}</text>`;
+    });
+    mapSvg.innerHTML = mapSvg.querySelector('title').outerHTML + mapSvg.querySelector('desc').outerHTML +
+      `<defs><clipPath id="mclip"><rect width="${W}" height="${H}" rx="8"/></clipPath></defs>` +
+      `<g clip-path="url(#mclip)"><rect width="${W}" height="${H}" fill="color-mix(in srgb,var(--sea) 6%,var(--bg))"/>${g}<g fill="${landFill}" stroke="color-mix(in srgb,var(--sea) 32%,var(--bg))" stroke-width=".8">${land}</g></g>` +
+      lines + places.map(dot).join('') + t;
+  };
+  const roMap = new ResizeObserver(drawMap); roMap.observe(mapBox); roMap.observe(stopsList);
+
+  /* ---------- Sección actual en el menú ---------- */
+  const links = [...document.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.querySelector(a.hash)).filter(Boolean);
+  let pending = false;
+  const mark = () => {
+    pending = false; let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) cur = 'contact';
+    links.forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+    secs.forEach(s => s.classList.toggle('on', s.id === cur));
+  };
+  addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(mark); } }, {passive:true});
+  mark();
+}
+</script>
+</body>
+</html>
