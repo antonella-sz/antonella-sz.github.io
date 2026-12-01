@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2d57'/%3E%3Cpath d='M10 46a22 22 0 0 1 44 0z' fill='%23dfe8f2'/%3E%3Ccircle cx='44' cy='18' r='5' fill='%23a48cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Colores principales: --night (azul) y --ha-dot (violeta) */
 :root{
@@ -28,8 +28,9 @@
   --muted:light-dark(#566275,#9fb0c4);
   --line:light-dark(#e2e7ef,#1c2b3d);
   --tint:light-dark(#f2f6fb,#0e1d2e);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --band:light-dark(#eef3fb,#0b1828);
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
   --max:1160px;
   --rail:150px;
   --gap:clamp(28px,5vw,64px);
@@ -70,7 +71,7 @@ img{max-width:100%}
 .scene-box{position:relative;height:var(--scene);margin-top:clamp(8px,2vw,24px)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .hero-text{position:relative;padding-block:clamp(48px,8vw,104px) 0;align-self:flex-start}
-h1{font:600 clamp(52px,9.4vw,118px)/.94 var(--serif);letter-spacing:-.035em;margin-left:-.04em}
+h1{font:600 clamp(44px,7.6vw,96px)/.96 var(--serif);letter-spacing:-.035em;margin-left:-.04em}
 h1 span{display:block}
 .role{margin-top:22px;font:400 clamp(20px,2.2vw,26px)/1.35 var(--serif);color:#dfe8f2}
 .where{margin-top:14px;color:#a9bdd6;font-size:18px}
@@ -78,14 +79,12 @@ h1 span{display:block}
 .v{color:var(--ha);font-weight:600}
 .list .d.v{font-weight:600}
 .hero .hl{color:#cbbfff;font-weight:500}
-@media (prefers-reduced-motion:no-preference){
-  .js h1 span,.js .role,.js .where{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .js h1 span+span{animation-delay:.06s}
-  .js .role{animation-delay:.18s}.js .where{animation-delay:.28s}
-}
-@keyframes rise{from{opacity:0;transform:translateY(.4em)}}
 
-.section{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line)}
+
+.section{position:relative;padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line)}
+.section.band{border-bottom-color:transparent}
+.section.band::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--band);z-index:-1}
+.section:has(+ .band){border-bottom-color:transparent}
 .lay{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
 .rail{position:sticky;top:88px;align-self:start;padding-top:10px;font-size:14px;color:var(--muted)}
 .rail::before{content:"";display:block;width:22px;height:22px;margin-bottom:10px;background:color-mix(in srgb,var(--sea) 55%,var(--bg));-webkit-mask:var(--sym) center/contain no-repeat;mask:var(--sym) center/contain no-repeat}
@@ -98,25 +97,27 @@ h1 span{display:block}
 section.on .rail::before{background:var(--ha-dot)}
 h2{font:600 clamp(34px,4.4vw,52px)/1.05 var(--serif);letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
 .part{font:600 clamp(28px,3.2vw,38px)/1.1 var(--serif);letter-spacing:-.02em;border-bottom:0;padding-bottom:14px}
-h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3{font:600 22px/1.2 var(--serif);letter-spacing:-.01em;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .intro{margin-top:20px;max-width:62ch;color:var(--muted)}
 .intro strong{color:var(--ink);font-weight:500}
 .block{margin-top:56px}
 
 .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.interests li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--ink)}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px var(--gap);margin-top:48px;padding-top:24px;border-top:2px solid var(--ink);align-items:start}
+.interests li{font-size:14px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--sea) 10%,var(--bg));color:color-mix(in srgb,var(--sea) 70%,var(--ink))}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px var(--gap);margin-top:48px;padding-top:24px;border-top:1px solid var(--line);align-items:start}
 .th{font:600 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.02em;margin-top:6px;text-wrap:balance}
 .thesis p:not(.small){font-size:16px;color:var(--muted)}
 .thesis .small{margin-top:12px}
+.projects li>.small{color:var(--sea)}
 .projects li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .projects h4{font-size:17px;font-weight:600;line-height:1.4}
 .projects p{font-size:15px;color:var(--muted);margin-top:4px}
 .projects a{font-size:14px}
 
 .summary{margin-top:20px;font:400 clamp(20px,2vw,24px)/1.4 var(--serif);max-width:44ch}
+.summary{color:light-dark(#3a78bd,#8fc0ef)}
 .summary strong{font-weight:600}
-.loghead{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,2.2fr);gap:8px 24px;margin-top:36px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:14px;color:var(--muted)}
+.loghead{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,2.2fr);gap:8px 24px;margin-top:36px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .lh2{display:flex;justify-content:space-between;gap:24px}
 .log{margin:0}
 .log>li{display:grid;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -148,15 +149,15 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;bord
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
 th,td{padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}
-thead th{font-size:14px;font-weight:400;color:var(--muted);border-top:0;border-bottom:2px solid var(--ink);padding-top:0}
+thead th{font-size:14px;font-weight:400;color:var(--muted);border-top:0;border-bottom:1px solid var(--line);padding-top:0}
 td.yr{font-weight:600;white-space:nowrap}
 
 .list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.list .d{font-size:14px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.list .d{font-size:14px;color:var(--sea);padding-top:2px;font-variant-numeric:tabular-nums}
 .list h4{font-size:17px;font-weight:500;line-height:1.45}
 .list p{font-size:15px;color:var(--muted);margin-top:2px}
 .list .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px;font-size:14px}
-.list .links a{color:var(--sea)}
+.list .links a{color:var(--ink)}
 
 .about-text{margin-top:24px;max-width:62ch;font-size:18px;line-height:1.75}
 .about-text p+p{margin-top:14px}
@@ -297,7 +298,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   <div class="wrap hero-text" style="order:1">
     <h1 id="name"><span>Antonella</span> <span>Schenone Zanuzzi</span></h1>
     <p class="role" data-es="Astrofísica dedicada a objetos compactos y binarias en interacción." data-it="Astrofisica che studia oggetti compatti e binarie interagenti.">Astrophysicist working on compact objects and interacting binaries.</p>
-    <p class="where" data-es="&lt;strong class=&quot;hl&quot;&gt;Student Support Astronomer&lt;/strong&gt; en el Nordic Optical Telescope (NOT), en el Observatorio del Roque de los Muchachos, La Palma." data-it="&lt;strong class=&quot;hl&quot;&gt;Student Support Astronomer&lt;/strong&gt; al Nordic Optical Telescope (NOT), all’Osservatorio del Roque de los Muchachos, La Palma."><strong class="hl">Student Support Astronomer</strong> at the Nordic Optical Telescope (NOT), at the Roque de los Muchachos Observatory in La Palma.</p>
+    <p class="where" data-es="&lt;strong class=&quot;hl&quot;&gt;Astrónoma becaria&lt;/strong&gt; en el Nordic Optical Telescope, en el Observatorio del Roque de los Muchachos, La Palma." data-it="&lt;strong class=&quot;hl&quot;&gt;Astronoma borsista&lt;/strong&gt; al Nordic Optical Telescope, all’Osservatorio del Roque de los Muchachos, La Palma."><strong class="hl">Student Support Astronomer</strong> at the Nordic Optical Telescope, at the Roque de los Muchachos Observatory in La Palma.</p>
   </div>
 </section>
 
@@ -307,7 +308,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   <div class="lay">
     <p class="rail" aria-hidden="true" data-es="Investigación" data-it="Ricerca">Research</p>
     <div>
-      <h2 id="research-title" data-es="En busca de agujeros negros dormidos." data-it="Alla ricerca di buchi neri dormienti.">Finding black holes that have gone quiet.</h2>
+      <h2 id="research-title" data-es="En busca de agujeros negros dormidos" data-it="Alla ricerca di buchi neri dormienti">Finding black holes that have gone quiet</h2>
       <p class="intro" data-es="Estudio sistemas estelares y de objetos compactos mediante &lt;strong&gt;fotometría y espectroscopía&lt;/strong&gt;: candidatos a agujeros negros de masa estelar en quiescencia, estrellas variables y binarias masivas. Desarrollo métodos de selección fotométrica, aplico técnicas de aprendizaje automático y analizo espectros de alta resolución." data-it="Studio sistemi stellari e di oggetti compatti tramite &lt;strong&gt;fotometria e spettroscopia&lt;/strong&gt;: candidati buchi neri di massa stellare in quiescenza, stelle variabili e binarie massicce. Sviluppo metodi di selezione fotometrica, applico tecniche di machine learning e analizzo spettri ad alta risoluzione.">I study stellar and compact-object systems through <strong>photometry and spectroscopy</strong>: quiescent stellar-mass black hole candidates, variable stars and massive binaries. I develop photometric selection methods, apply machine-learning techniques and analyse high-resolution spectra.</p>
       <ul class="interests" aria-label="Research interests">
         <li data-es="Objetos compactos" data-it="Oggetti compatti">Compact objects</li><li data-es="Binarias en interacción" data-it="Binarie interagenti">Interacting binaries</li><li data-es="Evolución estelar" data-it="Evoluzione stellare">Stellar evolution</li><li data-es="Astronomía del dominio temporal y de grandes cartografiados" data-it="Astronomia nel dominio del tempo e survey">Time-domain and survey astronomy</li><li data-es="Técnicas fotométricas y espectroscópicas" data-it="Tecniche fotometriche e spettroscopiche">Photometric and spectroscopic techniques</li><li data-es="Ciencia de datos astronómicos" data-it="Data science astronomica">Astronomical data science</li>
@@ -336,11 +337,11 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   </div>
 </section>
 
-<section class="section" id="observing" aria-labelledby="observing-title">
+<section class="section band" id="observing" aria-labelledby="observing-title">
   <div class="lay">
     <p class="rail" aria-hidden="true" data-es="Observación" data-it="Osservazioni">Observing</p>
     <div>
-      <h2 id="observing-title" data-es="Noches en el telescopio." data-it="Notti al telescopio.">Nights at the telescope.</h2>
+      <h2 id="observing-title" data-es="Noches en el telescopio" data-it="Notti al telescopio">Nights at the telescope</h2>
       <p class="summary" id="obs-summary">Observing nights across Canary Islands and Argentine observatories.</p>
       <div class="loghead" aria-hidden="true" data-es="&lt;span&gt;Telescopio&lt;/span&gt;&lt;span class=&quot;lh2&quot;&gt;&lt;span&gt;Programa&lt;/span&gt;&lt;span&gt;Noches&lt;/span&gt;&lt;/span&gt;" data-it="&lt;span&gt;Telescopio&lt;/span&gt;&lt;span class=&quot;lh2&quot;&gt;&lt;span&gt;Programma&lt;/span&gt;&lt;span&gt;Notti&lt;/span&gt;&lt;/span&gt;"><span>Telescope</span><span class="lh2"><span>Programme</span><span>Nights</span></span></div>
       <ul class="log" id="log"></ul>
@@ -366,10 +367,11 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
             <div><dt>CASLEO</dt><dd>Complejo Astronómico El Leoncito, San Juan, Argentina</dd></div>
             <div><dt>LCO</dt><dd>Las Cumbres Observatory</dd></div>
           </dl>
-          <p class="abbr-note" data-es="PI: investigador/a principal. Co-I: co-investigador/a." data-it="PI: ricercatore/ricercatrice principale. Co-I: co-ricercatore/co-ricercatrice.">PI: principal investigator. Co-I: co-investigator.</p>
+          <p class="abbr-note" data-es="PI: investigador/a principal. Co-I: co-investigador/a." data-it="PI: ricercatore/trice principale. Co-I: co-ricercatore/trice.">PI: principal investigator. Co-I: co-investigator.</p>
         </div>
         <dl class="abbr" aria-label="Telescopes">
           <p data-es="Telescopios" data-it="Telescopi">Telescopes</p>
+          <div><dt>NOT</dt><dd>Nordic Optical Telescope</dd></div>
           <div><dt>GTC</dt><dd>Gran Telescopio Canarias</dd></div>
           <div><dt>WHT</dt><dd>William Herschel Telescope</dd></div>
           <div><dt>IAC80</dt><dd data-es="Telescopio IAC de 80 cm" data-it="Telescopio IAC da 80 cm">IAC 80 cm telescope</dd></div>
@@ -385,7 +387,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     <div>
       <h2 id="pub-title" data-es="Publicaciones" data-it="Pubblicazioni">Publications</h2>
       <p class="intro" data-es="Resultados científicos indexados en &lt;a href=&quot;https://scixplorer.org/search?p=1&amp;amp;q=author%3A%22schenone-zanuzzi%22&amp;amp;sort=date+desc&amp;amp;d=general&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;SciX&lt;/a&gt;." data-it="Risultati scientifici indicizzati su &lt;a href=&quot;https://scixplorer.org/search?p=1&amp;amp;q=author%3A%22schenone-zanuzzi%22&amp;amp;sort=date+desc&amp;amp;d=general&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;SciX&lt;/a&gt;.">Scientific outputs indexed in <a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX</a>.</p>
-      <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
+      <ul class="list" style="margin-top:28px;border-top:1px solid var(--line)">
         <li><span class="d">2026</span><div><h4 data-es="Circulares GCN de la NASA con el Nordic Optical Telescope" data-it="Circolari GCN della NASA con il Nordic Optical Telescope">NASA GCN Circulars with the Nordic Optical Telescope</h4><p data-es="Coautora de circulares sobre el seguimiento desde el NOT de estallidos de rayos gamma y transitorios de Einstein Probe: detecciones de afterglows ópticos y límites superiores." data-it="Coautrice di circolari sul follow-up dal NOT di lampi gamma e transienti di Einstein Probe: rivelazioni di afterglow ottici e limiti superiori.">Co-author of circulars reporting NOT follow-up of gamma-ray bursts and Einstein Probe transients: optical afterglow detections and upper limits.</p><div class="links"><a href="https://gcn.nasa.gov/circulars?query=Schenone" target="_blank" rel="noopener noreferrer" data-es="Circulares en NASA GCN ↗" data-it="Circolari su NASA GCN ↗">Circulars on NASA GCN ↗</a></div></div></li>
         <li><span class="d">2025</span><div><h4 data-es="Circulares GCN de la NASA con el equipo ULL-ASTRO-MASTER" data-it="Circolari GCN della NASA con il team ULL-ASTRO-MASTER">NASA GCN Circulars with the ULL-ASTRO-MASTER team</h4><p data-es="Coautora de circulares con detecciones de afterglows ópticos de estallidos de rayos gamma y transitorios de Einstein Probe con telescopios de LCO y el IAC80, y un informe de detecciones de ZTF y ATLAS." data-it="Coautrice di circolari con rivelazioni di afterglow ottici di lampi gamma e transienti di Einstein Probe con i telescopi LCO e l’IAC80, e un rapporto di rivelazioni ZTF e ATLAS.">Co-author of circulars reporting optical afterglow detections of gamma-ray bursts and Einstein Probe transients with LCO telescopes and the IAC80, and one report of ZTF and ATLAS detections.</p><div class="links"><a href="https://gcn.nasa.gov/circulars?query=Schenone" target="_blank" rel="noopener noreferrer" data-es="Circulares en NASA GCN ↗" data-it="Circolari su NASA GCN ↗">Circulars on NASA GCN ↗</a></div></div></li>
       </ul>
@@ -393,17 +395,17 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   </div>
 </section>
 
-<section class="section" id="outreach" aria-labelledby="out-title">
+<section class="section band" id="outreach" aria-labelledby="out-title">
   <div class="lay">
     <p class="rail" aria-hidden="true" data-es="Divulgación" data-it="Divulgazione">Outreach</p>
     <div>
-      <h2 id="out-title" data-es="Hablando de estrellas." data-it="Parlando di stelle.">Talking about stars.</h2>
-      <ul class="list" style="margin-top:28px;border-top:2px solid var(--ink)">
+      <h2 id="out-title" data-es="Hablando de estrellas" data-it="Parlando di stelle">Talking about stars</h2>
+      <ul class="list" style="margin-top:28px;border-top:1px solid var(--line)">
         <li><span class="d" data-it="Mag 2026">May 2026</span><div><h4 data-es="Coordinadora de diseño, Pint of Science Tenerife" data-it="Coordinatrice grafica, Pint of Science Tenerife">Design coordinator, Pint of Science Tenerife</h4><p data-es="Tenerife, España" data-it="Tenerife, Spagna">Tenerife, Spain</p><div class="links"><a href="https://pintofscience.es/dondeequipos/equipo/Equipo%20STA.%20C.%20DE%20TENERIFE%20-%20Sta.%20C.%20de%20Tenerife" target="_blank" rel="noopener noreferrer" data-es="Equipo de Pint of Science ↗" data-it="Team di Pint of Science ↗">Pint of Science team ↗</a></div></div></li>
         <li><span class="d">Feb 2026</span><div><h4 data-es="Ponente invitada, Día Internacional de la Mujer y la Niña en la Ciencia" data-it="Relatrice invitata, Giornata internazionale delle donne e delle ragazze nella scienza">Invited speaker, International Day of Women and Girls in Science</h4><p data-es="CEIP Juan Cruz Ruiz, Tenerife, España" data-it="CEIP Juan Cruz Ruiz, Tenerife, Spagna">CEIP Juan Cruz Ruiz, Tenerife, Spain</p><div class="links"><a href="https://www3.gobiernodecanarias.org/medusa/edublog/ceipjuancruzruiz/?p=11488" target="_blank" rel="noopener noreferrer" data-es="Actividad del colegio ↗" data-it="Attività della scuola ↗">School activity ↗</a></div></div></li>
-        <li><span class="d">Nov 2025</span><div><h4 data-es="«Somos gofio de estrellas», sobre la formación de los elementos químicos" data-it="«Somos gofio de estrellas», sulla formazione degli elementi chimici">“Somos gofio de estrellas”, on the formation of the chemical elements</h4><p data-es="Charla divulgativa, Tagoror de Palique II, Tenerife, España" data-it="Conferenza divulgativa, Tagoror de Palique II, Tenerife, Spagna">Public talk, Tagoror de Palique II, Tenerife, Spain</p></div></li>
-        <li><span class="d" data-es="Ago 2025" data-it="Ago 2025">Aug 2025</span><div><h4 data-es="Apariciones en RTVE Aragón y Diario de Teruel" data-it="Interviste su RTVE Aragón e Diario de Teruel">Media appearances on RTVE Aragón and Diario de Teruel</h4><p data-es="Sobre la beca de verano del CEFCA, Teruel, España" data-it="Sulla borsa estiva al CEFCA, Teruel, Spagna">About the CEFCA summer studentship, Teruel, Spain</p><div class="links"><a href="https://www.rtve.es/play/videos/noticias-aragon/noticias-aragon-25-08-25/16706377/" target="_blank" rel="noopener noreferrer">RTVE Aragón ↗</a><a href="https://www.diariodeteruel.es/teruel/el-cefca-abre-las-puertas-y-orienta-hacia-la-carrera-cientifica-a-jovenes-investigadores-con-talento" target="_blank" rel="noopener noreferrer">Diario de Teruel ↗</a></div></div></li>
-        <li><span class="d" data-it="Lug 2025">Jul 2025</span><div><h4 data-es="«VFTS 102», un vídeo sobre una estrella masiva de rotación rápida" data-it="«VFTS 102», un video su una stella massiccia in rapida rotazione">“VFTS 102”, a video on a rapidly rotating massive star</h4><p data-es="Serie del blog del IAC «Las huellas dactilares de las estrellas»" data-it="Serie del blog dello IAC «Las huellas dactilares de las estrellas»">IAC blog series “Las huellas dactilares de las estrellas”</p><div class="links"><a href="https://www.iac.es/es/blog/vialactea/2025/07/las-huellas-dactilares-de-las-estrellas" target="_blank" rel="noopener noreferrer" data-es="Blog del IAC ↗" data-it="Blog dello IAC ↗">IAC blog ↗</a></div></div></li>
+        <li><span class="d">Nov 2025</span><div><h4 data-es="Charla divulgativa, «Somos gofio de estrellas», sobre la formación de los elementos químicos" data-it="Conferenza divulgativa, «Somos gofio de estrellas», sulla formazione degli elementi chimici">Public talk, “Somos gofio de estrellas”, on the formation of the chemical elements</h4><p data-es="Tagoror de Palique II, Tenerife, España" data-it="Tagoror de Palique II, Tenerife, Spagna">Tagoror de Palique II, Tenerife, Spain</p></div></li>
+        <li><span class="d" data-es="Ago 2025" data-it="Ago 2025">Aug 2025</span><div><h4 data-es="Apariciones en medios, RTVE Aragón y Diario de Teruel, sobre la beca de verano del CEFCA" data-it="Interviste, RTVE Aragón e Diario de Teruel, sulla borsa estiva al CEFCA">Media appearances, RTVE Aragón and Diario de Teruel, on the CEFCA summer studentship</h4><p data-es="Teruel, España" data-it="Teruel, Spagna">Teruel, Spain</p><div class="links"><a href="https://www.rtve.es/play/videos/noticias-aragon/noticias-aragon-25-08-25/16706377/" target="_blank" rel="noopener noreferrer">RTVE Aragón ↗</a><a href="https://www.diariodeteruel.es/teruel/el-cefca-abre-las-puertas-y-orienta-hacia-la-carrera-cientifica-a-jovenes-investigadores-con-talento" target="_blank" rel="noopener noreferrer">Diario de Teruel ↗</a></div></div></li>
+        <li><span class="d" data-it="Lug 2025">Jul 2025</span><div><h4 data-es="Vídeo divulgativo, «VFTS 102», sobre una estrella masiva de rotación rápida" data-it="Video divulgativo, «VFTS 102», su una stella massiccia in rapida rotazione">Outreach video, “VFTS 102”, on a rapidly rotating massive star</h4><p data-es="Serie del blog del IAC «Las huellas dactilares de las estrellas»" data-it="Serie del blog dello IAC «Las huellas dactilares de las estrellas»">IAC blog series “Las huellas dactilares de las estrellas”</p><div class="links"><a href="https://www.iac.es/es/blog/vialactea/2025/07/las-huellas-dactilares-de-las-estrellas" target="_blank" rel="noopener noreferrer" data-es="Blog del IAC ↗" data-it="Blog dello IAC ↗">IAC blog ↗</a></div></div></li>
       </ul>
     </div>
   </div>
@@ -415,14 +417,14 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
     <div>
       <h2 id="about-title" data-es="Sobre mí" data-it="Chi sono">About me</h2>
       <div class="about-text">
-        <p data-es="Soy chilena e italiana, pero me siento más argentina. Nací en Chile, crecí en Argentina y a los 19 años me fui a vivir sola a Europa. Pasé unos años trabajando, sobre todo en restauración, antes de estudiar Astronomía en la Università degli Studi di Padova, con un semestre en la Universidad Nacional de La Plata. Después hice el Máster en Astrofísica Observacional e Instrumental en la Universidad de La Laguna." data-it="Sono cilena e italiana, ma mi sento più argentina. Sono nata in Cile, cresciuta in Argentina e a 19 anni mi sono trasferita da sola in Europa. Ho lavorato alcuni anni, soprattutto nella ristorazione, prima di studiare Astronomia all’Università degli Studi di Padova, con un semestre all’Universidad Nacional de La Plata. Poi ho completato il Master in Astrofisica Osservativa e Strumentale all’Universidad de La Laguna.">I am Chilean and Italian, but I feel more Argentinian. I was born in Chile, grew up in Argentina, and at 19 moved to Europe on my own. I spent a few years working, mostly in hospitality, before studying Astronomy at the Università degli Studi di Padova, with a semester at the Universidad Nacional de La Plata. I then completed an MSc in Observational and Instrumental Astrophysics at the Universidad de La Laguna.</p>
-        <p data-es="Desde julio de 2026 soy Student Support Astronomer en el Nordic Optical Telescope gracias al Johannes Andersen Programme: un año que combina un proyecto de investigación propio con observación de servicio y operación del telescopio." data-it="Da luglio 2026 sono Student Support Astronomer al Nordic Optical Telescope grazie al Johannes Andersen Programme: un anno che unisce un progetto di ricerca indipendente al service observing e alle operazioni del telescopio.">Since July 2026 I have been a Student Support Astronomer at the Nordic Optical Telescope through the Johannes Andersen Programme: a year combining an independent research project with service observing and telescope operations.</p>
+        <p data-es="Soy chilena e italiana, pero me siento más argentina. Nací en Chile, crecí en Argentina y a los 19 años me fui a vivir sola a Europa. Pasé unos años trabajando antes de estudiar Astronomía en la Università degli Studi di Padova, con un semestre en la Universidad Nacional de La Plata. Después hice el Máster en Astrofísica Observacional e Instrumental en la Universidad de La Laguna, con una beca de investigación de verano en el CEFCA, en Teruel." data-it="Sono cilena e italiana, ma mi sento più argentina. Sono nata in Cile, cresciuta in Argentina e a 19 anni mi sono trasferita da sola in Europa. Ho lavorato alcuni anni prima di studiare Astronomia all’Università degli Studi di Padova, con un semestre all’Universidad Nacional de La Plata. Poi ho completato il Master in Astrofisica Osservativa e Strumentale all’Universidad de La Laguna, con una borsa di ricerca estiva al CEFCA di Teruel.">I am Chilean and Italian, but I feel more Argentinian. I was born in Chile, grew up in Argentina, and at 19 moved to Europe on my own. I spent a few years working before studying Astronomy at the Università degli Studi di Padova, with a semester at the Universidad Nacional de La Plata. I then completed an MSc in Observational and Instrumental Astrophysics at the Universidad de La Laguna, with a summer research studentship at CEFCA in Teruel.</p>
+        <p data-es="Desde julio de 2026 soy astrónoma becaria en el Nordic Optical Telescope gracias al Johannes Andersen Programme: un año que combina un proyecto de investigación propio con observación de servicio y operación del telescopio." data-it="Da luglio 2026 sono astronoma borsista al Nordic Optical Telescope grazie al Johannes Andersen Programme: un anno che unisce un progetto di ricerca indipendente al service observing e alle operazioni del telescopio.">Since July 2026 I have been a Student Support Astronomer at the Nordic Optical Telescope through the Johannes Andersen Programme: a year combining an independent research project with service observing and telescope operations.</p>
       </div>
 
       <div class="block">
         <h3 data-es="El camino hasta aquí" data-it="La strada fin qui">The road here</h3>
         <figure class="route">
-          <div class="map" id="map-box"><svg id="map" role="img" aria-labelledby="map-t map-d"><title id="map-t" data-es="Lugares donde he vivido, de Santiago de Chile a La Palma" data-it="Luoghi in cui ho vissuto, da Santiago del Cile a La Palma">Places I have lived, from Santiago de Chile to La Palma</title><desc id="map-d" data-es="Lugares donde he vivido: Santiago, Córdoba, Turín, Padova, La Plata, Barcelona, Tenerife, Teruel y La Palma." data-it="Luoghi in cui ho vissuto: Santiago, Córdoba, Torino, Padova, La Plata, Barcellona, Tenerife, Teruel e La Palma.">Places I have lived: Santiago, Córdoba, Turin, Padova, La Plata, Barcelona, Tenerife, Teruel and La Palma.</desc></svg></div>
+          <div class="map" id="map-box"><svg id="map" role="img" aria-labelledby="map-t map-d"><title id="map-t" data-es="Lugares donde he vivido, de Santiago de Chile a La Palma" data-it="Luoghi in cui ho vissuto, da Santiago del Cile a La Palma">Places I have lived, from Santiago de Chile to La Palma</title><desc id="map-d" data-es="Lugares donde he vivido: Santiago, Río Tercero / Córdoba, Turín, Padova, La Plata, Barcelona, Tenerife, Teruel y La Palma." data-it="Luoghi in cui ho vissuto: Santiago, Río Tercero / Córdoba, Torino, Padova, La Plata, Barcellona, Tenerife, Teruel e La Palma.">Places I have lived: Santiago, Río Tercero / Córdoba, Turin, Padova, La Plata, Barcelona, Tenerife, Teruel and La Palma.</desc></svg></div>
           <ol class="stops" id="stops"></ol>
         </figure>
       </div>
@@ -430,7 +432,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
       <div class="block">
         <h3 data-es="Formación y becas" data-it="Formazione e borse">Education and fellowships</h3>
         <ul class="list">
-          <li><span class="d v" data-es="2026–hoy" data-it="2026–oggi">2026–now</span><div><h4>Student Support Astronomer, Johannes Andersen Programme</h4><p data-es="Nordic Optical Telescope, La Palma, España" data-it="Nordic Optical Telescope, La Palma, Spagna">Nordic Optical Telescope, La Palma, Spain</p></div></li>
+          <li><span class="d v" data-es="2026–hoy" data-it="2026–oggi">2026–now</span><div><h4 data-es="Astrónoma becaria, Johannes Andersen Programme" data-it="Astronoma borsista, Johannes Andersen Programme">Student Support Astronomer, Johannes Andersen Programme</h4><p data-es="Nordic Optical Telescope, La Palma, España" data-it="Nordic Optical Telescope, La Palma, Spagna">Nordic Optical Telescope, La Palma, Spain</p></div></li>
           <li><span class="d">2025</span><div><h4 data-es="Beca de investigación de verano en Astrofísica" data-it="Borsa di ricerca estiva in Astrofisica">Summer Research Studentship in Astrophysics</h4><p data-es="Centro de Estudios de Física del Cosmos de Aragón (CEFCA), Teruel, España" data-it="Centro de Estudios de Física del Cosmos de Aragón (CEFCA), Teruel, Spagna">Centro de Estudios de Física del Cosmos de Aragón (CEFCA), Teruel, Spain</p></div></li>
           <li><span class="d">2024–2026</span><div><h4 data-es="Máster en Astrofísica Observacional e Instrumental" data-it="Master in Astrofisica Osservativa e Strumentale">MSc in Observational and Instrumental Astrophysics</h4><p data-es="Universidad de La Laguna, Tenerife, España" data-it="Universidad de La Laguna, Tenerife, Spagna">Universidad de La Laguna, Tenerife, Spain</p></div></li>
           <li><span class="d">2023</span><div><h4 data-es="Beca de movilidad Ulisse" data-it="Borsa di mobilità Ulisse">Ulisse mobility scholarship</h4><p>Facultad de Ciencias Astronómicas y Geofísicas, Universidad Nacional de La Plata, La Plata, Argentina</p></div></li>
@@ -480,9 +482,9 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
       <p class="coord">28°45′26″ N · 17°53′06″ W · 2382 m</p>
     </div>
     <ul class="plinks">
+      <li><a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://orcid.org/0009-0007-1456-7701" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.linkedin.com/in/antonella-schenone-zanuzzi" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://scixplorer.org/search?p=1&amp;q=author%3A%22schenone-zanuzzi%22&amp;sort=date+desc&amp;d=general" target="_blank" rel="noopener noreferrer">SciX <span aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
   <svg class="ridge" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -572,7 +574,7 @@ footer{background:#050e1c;color:#8ea3bd;font-size:14px}
   // Mapa: ciudades del recorrido
   const STOPS = [
     {c:'Santiago', k:'Chile', lon:-70.65, lat:-33.45, t:'Born', lab:'b', es:{t:'Nací'}, it:{t:'Sono nata', k:'Cile'}},
-    {c:'Córdoba', k:'Argentina', lon:-64.18, lat:-31.42, t:'Grew up', lab:'r', es:{t:'Crecí'}, it:{t:'Sono cresciuta'}},
+    {c:'Río Tercero / Córdoba', k:'Argentina', lon:-64.18, lat:-31.42, t:'Grew up', lab:'r', es:{t:'Crecí'}, it:{t:'Sono cresciuta'}},
     {c:'Turin', k:'Italy', lon:7.68, lat:45.07, t:'Lived and worked', lab:'tl', labN:'l', es:{c:'Turín', k:'Italia', t:'Viví y trabajé'}, it:{c:'Torino', k:'Italia', t:'Ho vissuto e lavorato'}},
     {c:'Padova', k:'Italy', lon:11.88, lat:45.41, t:'Bachelor’s in Astronomy', lab:'tr', labN:'b', es:{k:'Italia', t:'Grado en Astronomía'}, it:{k:'Italia', t:'Laurea in Astronomia'}},
     {c:'La Plata', k:'Argentina', lon:-57.95, lat:-34.92, t:'Exchange semester', lab:'r', es:{t:'Semestre de intercambio'}, it:{t:'Semestre di scambio'}},
